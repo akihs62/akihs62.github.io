@@ -40,9 +40,14 @@ async function getData() {
   return { site, works: (works || []).filter(w => w.published !== false) };
 }
 
+/* Video: a YouTube or Vimeo link, or an uploaded mp4 */
+const ytId = (url = "") => (url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/))([\w-]{11})/) || [])[1];
+const videoOf = w => w.video_file || w.video || "";
+const coverOf = w => w.cover || (ytId(w.video) ? `https://i.ytimg.com/vi/${ytId(w.video)}/hqdefault.jpg` : "");
+
 function card(w) {
-  return `<a class="card" data-cursor="View" href="project.html?id=${encodeURIComponent(w.id)}">
-    <div class="thumb"><img src="${esc(src(w.cover))}" alt="" loading="lazy"></div>
+  return `<a class="card" data-cursor="${videoOf(w) ? "Play" : "View"}" href="project.html?id=${encodeURIComponent(w.id)}">
+    <div class="thumb"><img src="${esc(src(coverOf(w)))}" alt="" loading="lazy">${videoOf(w) ? `<span class="play"><i aria-hidden="true"></i>Video</span>` : ""}</div>
     <h3>${esc(w.title)}</h3>
     <p class="meta">${esc(disciplineNames(w))}${w.year ? `, ${esc(w.year)}` : ""}</p>
   </a>`;
@@ -50,7 +55,7 @@ function card(w) {
 
 function footer(site) {
   const el = document.querySelector("[data-footer]");
-  if (el) el.innerHTML = `<span>&copy; ${new Date().getFullYear()} ${esc(site.name)}</span><span>Designed and built by ${esc(site.name)}</span>`;
+  if (el) el.innerHTML = `<span>&copy; ${new Date().getFullYear()} ${esc(site.name)}</span><span>Designed and built by ${esc(site.name)}. Ram icon from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a> (CC BY 3.0)</span>`;
 }
 
 /* ---------- Home ---------- */
@@ -103,8 +108,8 @@ function renderHome({ site, works }) {
       <h3>${esc(d.name)}</h3>
       <p>${esc(d.desc)}<span class="courses">${esc(d.courses)}</span></p>
       ${(() => { const list = works.filter(w => (w.disciplines || []).includes(d.id)).slice(0, 4);
-        return list.length ? `<div class="strip"><div class="strip-in">${list.map(w => `<a class="mini" data-cursor="View" href="project.html?id=${encodeURIComponent(w.id)}" tabindex="-1"><img src="${esc(src(w.cover))}" alt="" loading="lazy"><span>${esc(w.title)}</span></a>`).join("")}</div></div>` : ""; })()}
-      <span class="see">${counts[d.id] ? `<a data-cursor="See work" href="work.html?d=${d.id}">${counts[d.id]} ${counts[d.id] === 1 ? "project" : "projects"}</a>` : `<a data-cursor="Soon" href="work.html?d=${d.id}">Coming soon</a>`}</span>
+        return list.length ? `<div class="strip"><div class="strip-in">${list.map(w => `<a class="mini" data-cursor="View" href="project.html?id=${encodeURIComponent(w.id)}" tabindex="-1"><img src="${esc(src(coverOf(w)))}" alt="" loading="lazy"><span>${esc(w.title)}</span></a>`).join("")}</div></div>` : ""; })()}
+      <span class="see">${counts[d.id] ? `<a data-cursor="See work" href="work.html?d=${d.id}">${counts[d.id]} ${counts[d.id] === 1 ? "project" : "projects"}</a>` : ""}</span>
     </li>`).join("");
 
   const featured = works.filter(w => w.featured).slice(0, 4);
@@ -156,13 +161,12 @@ function renderWork({ works }) {
 }
 
 /* ---------- Project ---------- */
-function videoEmbed(url) {
+function videoEmbed(url, poster = "") {
   if (!url) return "";
-  let m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
-  if (m) return `<iframe class="video" src="https://www.youtube-nocookie.com/embed/${m[1]}" title="Project video" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
-  m = url.match(/vimeo\.com\/(\d+)/);
+  if (ytId(url)) return `<iframe class="video" src="https://www.youtube-nocookie.com/embed/${ytId(url)}?rel=0" title="Project video" allow="fullscreen; picture-in-picture; encrypted-media" allowfullscreen></iframe>`;
+  let m = url.match(/vimeo\.com\/(\d+)/);
   if (m) return `<iframe class="video" src="https://player.vimeo.com/video/${m[1]}" title="Project video" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
-  if (/\.(mp4|webm)$/i.test(url)) return `<video class="video" src="${esc(src(url))}" controls playsinline></video>`;
+  if (/\.(mp4|webm|mov)$/i.test(url)) return `<video class="video" src="${esc(src(url))}"${poster ? ` poster="${esc(src(poster))}"` : ""} controls playsinline preload="metadata"></video>`;
   return `<p><a class="text-link" href="${esc(url)}" target="_blank" rel="noopener">Watch the video</a></p>`;
 }
 
@@ -183,7 +187,8 @@ function renderProject({ works }) {
   const para = t => t ? `<p>${esc(t)}</p>` : "";
   const gallery = (w.process || []).filter(p => p.image).map(p =>
     `<figure><img src="${esc(src(p.image))}" alt="${esc(p.caption || "")}" loading="lazy">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</figure>`).join("");
-  const result = [videoEmbed(w.video), w.link ? `<p><a class="text-link" href="${esc(w.link)}" target="_blank" rel="noopener">Open the project</a></p>` : ""].join("");
+  const vid = videoOf(w);
+  const result = [w.link ? `<p><a class="text-link" href="${esc(w.link)}" target="_blank" rel="noopener">Open the project</a></p>` : ""].join("");
 
   main.innerHTML = `
     <div class="project-head">
@@ -191,7 +196,7 @@ function renderProject({ works }) {
       <h1>${esc(w.title)}</h1>
       <p class="summary">${esc(w.summary || "")}</p>
     </div>
-    ${w.cover ? `<figure class="cover"><img src="${esc(src(w.cover))}" alt=""></figure>` : ""}
+    ${vid ? `<figure class="cover">${videoEmbed(vid, w.cover)}</figure>` : coverOf(w) ? `<figure class="cover"><img src="${esc(src(coverOf(w)))}" alt=""></figure>` : ""}
     <dl class="facts">${facts}</dl>
     ${block("The brief", para(w.challenge))}
     ${block("Process", gallery ? `<div class="gallery">${gallery}</div>` : "")}
@@ -259,6 +264,75 @@ function initLetters() {
         c.el.style.transform = `translateY(${-0.06 * c.v}em) rotate(${(c.v * 6) * (c.el.textContent.charCodeAt(0) % 2 ? 1 : -1)}deg)`;
         c.el.style.color = c.v > 0.55 ? "var(--pink)" : "";
       }
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+/* Mountain journey: hero parallax, ram that looks at you, setting moon, drifting ridges */
+const RAM_LINES = [
+  "Hi! I'm Christie's guide up the hill.",
+  "Scroll down. The view gets better higher up.",
+  "Christie designed and built every part of this site.",
+  "Psst, open a project to see how it was made.",
+  "Baa. That's hello in ram.",
+  "I'll be waiting at the top, by the contact details.",
+];
+const SUMMIT_LINES = [
+  "You made it to the top!",
+  "Nice view, right? Christie would love to hear from you.",
+  "Send Christie an email. I'll keep watch.",
+  "Baa. That means see you soon.",
+];
+function initMountain() {
+  const layers = [...document.querySelectorAll(".scene [data-depth]")];
+  const rams = [...document.querySelectorAll("[data-ram]")];
+  const ridges = [...document.querySelectorAll(".ridges")];
+  const contact = document.getElementById("contact");
+  const moon = document.querySelector(".peak-moon");
+  let cx = 0, cy = 0, last = -1;
+
+  rams.forEach(ram => ram.addEventListener("click", () => {
+    if (!reduceMotion) { ram.classList.remove("hop"); void ram.getBoundingClientRect(); ram.classList.add("hop"); }
+    const box = ram.closest(".hero, .wrap");
+    let b = box.querySelector(":scope > .bubble");
+    if (!b) { b = Object.assign(document.createElement("div"), { className: "bubble" }); b.setAttribute("aria-live", "polite"); box.append(b); }
+    const lines = ram.closest("#contact") ? SUMMIT_LINES : RAM_LINES;
+    let i; do { i = Math.floor(Math.random() * lines.length); } while (i === last && lines.length > 1);
+    last = i; b.textContent = lines[i];
+    const r = ram.getBoundingClientRect(), o = box.getBoundingClientRect();
+    b.style.right = `${Math.max(8, o.right - r.left - r.width * 0.12)}px`;
+    b.style.bottom = `${Math.max(8, o.bottom - (r.top + r.height * 0.45))}px`;
+    b.classList.add("is-on");
+    clearTimeout(b._t); b._t = setTimeout(() => b.classList.remove("is-on"), 3800);
+  }));
+
+  const tick = () => {
+    const sy = scrollY;
+    if (!reduceMotion) {
+      const tx = (pointer.x / innerWidth - 0.5) * 2, ty = (pointer.y / innerHeight - 0.5) * 2;
+      cx = lerp(cx, isFinite(tx) && finePointer ? tx : 0, 0.06); cy = lerp(cy, isFinite(ty) && finePointer ? ty : 0, 0.06);
+      for (const m of layers) {
+        const d = +m.dataset.depth || 1, isMoon = d < 0.5;
+        m.style.transform = `translate(${(-cx * 10 * d).toFixed(1)}px, ${(-cy * 6 * d + (isMoon ? sy * 0.12 : 0)).toFixed(1)}px)`;
+        if (isMoon) m.style.opacity = Math.max(0.2, 1 - sy / 1100).toFixed(2);
+      }
+      if (finePointer) for (const ram of rams) {
+        const r = ram.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) continue;
+        const dx = pointer.x - (r.left + r.width / 2), dy = pointer.y - (r.top + r.height / 2);
+        const a = Math.atan2(dy, Math.abs(dx)) * 180 / Math.PI * 0.18 * (dx < 0 ? 1 : -1);
+        ram.style.rotate = `${Math.max(-9, Math.min(9, a)).toFixed(1)}deg`;
+      }
+      for (const el of ridges) {
+        const top = el.getBoundingClientRect().top;
+        if (top < -200 || top > innerHeight + 200) continue;
+        el.style.setProperty("--rb", `${((top / innerHeight - 0.5) * 22).toFixed(1)}px`);
+      }
+    }
+    if (contact && moon) {
+      const p = Math.min(1, Math.max(0, 1 - contact.getBoundingClientRect().top / innerHeight));
+      moon.style.setProperty("--moon", `${(reduceMotion ? 30 : p * 60).toFixed(1)}px`);
     }
     requestAnimationFrame(tick);
   };
@@ -340,6 +414,7 @@ function initNav(page) {
     initNav(page);
     initTilt();
     if (page === "home") { renderHome(data); initLetters(); }
+    initMountain();
     if (page === "work") renderWork(data);
     if (page === "project") renderProject(data);
     // Arriving from another page with #about or #contact: jump there once the content has rendered
