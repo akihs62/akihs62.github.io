@@ -233,9 +233,8 @@ function initCursor() {
     document.documentElement.classList.add("cursor-on");
     const t = e.target.closest?.("[data-cursor], a, button");
     const kind = t?.dataset?.cursor || (t ? "link" : "");
-    ring.classList.toggle("is-stamp", kind === "stamp");
     ring.classList.toggle("is-link", kind === "link");
-    const text = kind && !["stamp", "link"].includes(kind) ? kind : "";
+    const text = kind && kind !== "link" ? kind : "";
     ring.classList.toggle("is-label", !!text);
     if (text) label.textContent = text;
   }, { passive: true });
@@ -276,46 +275,6 @@ function initLetters() {
     requestAnimationFrame(tick);
   };
   tick();
-}
-
-/* Hero: click to stamp riso shapes, Ctrl/Cmd + Z to undo */
-const SHAPES = [
-  `<circle cx="50" cy="50" r="38"/>`,
-  `<path d="M50 6 61 38 95 38 68 58 78 92 50 72 22 92 32 58 5 38 39 38Z"/>`,
-  `<path d="M50 8v84M8 50h84M20 20l60 60M80 20 20 80" stroke-width="12" stroke-linecap="round" fill="none"/>`,
-  `<path d="M10 60c10-30 20-30 30 0s20 30 30 0 20-30 25-10" stroke-width="11" stroke-linecap="round" fill="none"/>`,
-  `<path d="M50 10 92 86H8Z"/>`,
-  `<path d="M70 12a40 40 0 1 0 0 76 32 32 0 1 1 0-76Z"/>`,
-  `<rect x="14" y="14" width="72" height="72" rx="36" ry="10"/>`,
-];
-function initStamps() {
-  const hero = document.querySelector(".hero");
-  const layer = document.querySelector("[data-stamps]");
-  if (!hero || !layer) return;
-  const stack = [];
-  hero.addEventListener("click", e => {
-    if (e.target.closest("a, button")) return;
-    const box = hero.getBoundingClientRect();
-    const color = Math.random() < 0.55 ? "var(--pink)" : "var(--ink)";
-    const shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
-    const r = Math.round(Math.random() * 60 - 30), size = 0.6 + Math.random() * 0.9;
-    const el = document.createElement("div");
-    el.className = "stamp";
-    el.style.left = `${e.clientX - box.left}px`;
-    el.style.top = `${e.clientY - box.top}px`;
-    el.innerHTML = `<svg viewBox="0 0 100 100" style="--r:${r}deg;--r0:${r - 90}deg;width:${100 * size}px;height:${100 * size}px;left:${-50 * size}px;top:${-50 * size}px;fill:${color};stroke:${color};mix-blend-mode:multiply">${shape}</svg>`;
-    layer.append(el);
-    stack.push(el);
-    if (stack.length > 30) stack.shift().remove();
-  });
-  addEventListener("keydown", e => {
-    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && stack.length) {
-      e.preventDefault();
-      const el = stack.pop();
-      el.classList.add("is-gone");
-      setTimeout(() => el.remove(), 260);
-    }
-  });
 }
 
 /* Cards tilt toward the pointer */
@@ -392,9 +351,15 @@ function initNav(page) {
     initCursor();
     initNav(page);
     initTilt();
-    if (page === "home") { renderHome(data); initLetters(); initStamps(); }
+    if (page === "home") { renderHome(data); initLetters(); }
     if (page === "work") renderWork(data);
     if (page === "project") renderProject(data);
+    // Arriving from another page with #about or #contact: jump there once the content has rendered
+    if (location.hash) {
+      const go = () => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView({ behavior: "instant", block: "start" });
+      requestAnimationFrame(go);
+      document.fonts?.ready.then(go);
+    }
   } catch (err) {
     console.error(err);
     const main = document.querySelector("main");
