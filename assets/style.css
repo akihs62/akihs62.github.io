@@ -1,12 +1,24 @@
 /* Christie Lee portfolio
    Palette: riso duotone on cool paper */
 :root {
-  --paper: #F1F2F4;
+  --paper: #F6F3FB;
   --white: #FFFFFF;
-  --ink: #2234A8;      /* riso blue: all text */
-  --ink-soft: #5A66B8;
-  --pink: #FF4F8B;     /* fluorescent pink: one accent */
-  --line: #C9CCD6;
+  --ink: #3E3557;      /* deep lavender: all text */
+  --ink-soft: #6E6688;
+  --pink: #9B86D6;     /* lavender accent: lines, cursor, underlines */
+  --line: #E2DCEF;
+  /* lavender milk tea: one main colour, one support colour */
+  --lav: #C9B8EC;
+  --lav-soft: #E4DBF7;
+  --tea: #E8D8C6;
+  --tea-soft: #F3EADF;
+  --m-pink: var(--lav);
+  --m-lav: var(--lav-soft);
+  --m-mint: var(--tea);
+  --m-lemon: var(--tea-soft);
+  --m-sky: var(--lav-soft);
+  --m-peach: var(--tea);
+  --cream: #FFF6EC;
   --display: "Archivo", system-ui, sans-serif;
   --body: "Instrument Sans", system-ui, sans-serif;
   --pad: clamp(20px, 5vw, 72px);
@@ -205,7 +217,13 @@ main { padding-top: 80px; }
 .grid.featured .card:nth-child(4n+3) { grid-column: 1 / span 5; }
 .grid.featured .card:nth-child(4n+4) { grid-column: 6 / span 7; margin-top: -10%; }
 .grid.all .card { grid-column: span 4; }
-.card .thumb { overflow: hidden; background: var(--line); aspect-ratio: 16 / 10; }
+.card .thumb { position: relative; overflow: hidden; background: var(--line); aspect-ratio: 16 / 10; }
+.play {
+  position: absolute; left: 14px; top: 14px; display: flex; align-items: center; gap: 8px;
+  padding: 7px 14px 7px 10px; border-radius: 999px; background: var(--white); color: var(--ink);
+  font-size: 14px; font-weight: 600; box-shadow: 3px 3px 0 var(--ink);
+}
+.play i { width: 0; height: 0; border-style: solid; border-width: 6px 0 6px 10px; border-color: transparent transparent transparent var(--pink); }
 .card .thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .card:hover .thumb img { transform: scale(1.04); }
 .card h3 {
@@ -248,7 +266,7 @@ main { padding-top: 80px; }
 /* ---------- Contact ---------- */
 .contact .big {
   font-family: var(--display); font-weight: 700;
-  font-size: clamp(34px, 7vw, 104px); letter-spacing: -0.035em; line-height: 1;
+  font-size: clamp(30px, 6vw, 88px); letter-spacing: -0.035em; line-height: 1;
   text-decoration: none; word-break: break-word;
   background: linear-gradient(var(--pink), var(--pink)) 0 100% / 0 0.08em no-repeat;
   transition: background-size .45s cubic-bezier(.2,.7,.2,1);
@@ -272,6 +290,7 @@ main { padding-top: 80px; }
 .project-head .summary { font-size: clamp(19px, 1.8vw, 23px); max-width: 58ch; margin: 0; }
 .cover { margin: 24px 0 0; }
 .cover img { width: 100%; max-height: 82vh; object-fit: cover; }
+.cover .video { display: block; max-height: 82vh; }
 .facts { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--line); margin: 0; }
 .facts dt { font-size: 14px; color: var(--ink-soft); }
 .facts dd { margin: 4px 0 0; font-size: 16px; }
@@ -334,7 +353,6 @@ html.cursor-on .cursor-dot, html.cursor-on .cursor-ring { opacity: 1; }
 .cursor-ring.is-link { width: 56px; height: 56px; margin: -28px 0 0 -28px; border-color: var(--pink); }
 .cursor-ring.is-label { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--pink); border-color: var(--pink); }
 .cursor-ring.is-label span { opacity: 1; }
-.cursor-ring.is-stamp { border-style: dashed; border-color: var(--pink); }
 .cursor-ring.is-down { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
 .cursor-ring.is-label.is-down { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
 
@@ -343,15 +361,6 @@ html.cursor-on .cursor-dot, html.cursor-on .cursor-ring { opacity: 1; }
 .hero h1, .hero-foot { position: relative; z-index: 1; }
 .lead .ch-l { display: inline-block; font-variation-settings: "wght" 700, "wdth" 100; transform-origin: 50% 80%; }
 
-/* Stamps */
-.stamps { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.stamp { position: absolute; width: 0; height: 0; }
-.stamp svg { position: absolute; left: -50px; top: -50px; width: 100px; height: 100px; animation: stamp-in .45s cubic-bezier(.2,1.6,.4,1) both; }
-@keyframes stamp-in { from { transform: scale(.2) rotate(var(--r0)); opacity: 0; } to { transform: scale(1) rotate(var(--r)); opacity: 1; } }
-.stamp.is-gone svg { animation: stamp-out .25s ease forwards; }
-@keyframes stamp-out { to { transform: scale(.4) rotate(var(--r)); opacity: 0; } }
-.hero-foot .hero-hint { font-size: 14px; color: var(--ink-soft); margin: 10px 0 0; }
-.hero-hint kbd { font: inherit; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
 
 /* "What I do" rows open to show their projects */
 .discipline .strip {
@@ -373,6 +382,119 @@ html.cursor-on .cursor-dot, html.cursor-on .cursor-ring { opacity: 1; }
 @media (max-width: 900px) { .discipline .strip { grid-column: 1; grid-row: auto; } .mini { flex-basis: 140px; } }
 @media (hover: none) { .discipline .strip { display: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .stamp svg { animation: none; transform: rotate(var(--r)); }
   .card .thumb { transform: none; }
 }
+
+/* ================= Macaron theme ================= */
+body {
+  background-color: var(--paper);
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 13%, transparent) 1.1px, transparent 1.4px);
+  background-size: 24px 24px;
+}
+.pill { box-shadow: 4px 4px 0 var(--lav); }
+
+/* Ram silhouette in a moon, beside the hero title */
+:root { --ram: #8E7CC3; }
+.scene {
+  position: absolute; z-index: 0; pointer-events: none;
+  right: var(--pad); bottom: 8%; width: min(30%, 380px); height: auto;
+}
+.scene g { will-change: transform; }
+
+/* Sections become soft colour bands */
+.section { border-top: 0; }
+#work, #about, #contact { position: relative; }
+#work { background: var(--tea-soft); }
+#about { background: var(--lav-soft); }
+#contact { background: var(--tea-soft); }
+body[data-page="home"] .site-footer { background: var(--tea-soft); }
+
+/* What I do: each row gets its own macaron dot */
+.discipline h3 { display: flex; align-items: center; gap: 14px; }
+.discipline h3::before { content: ""; flex: none; width: 20px; height: 20px; background: var(--dot, var(--lav)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3C11 3 4 8 4 16c0 2 .5 3.5 1 4.5C6 15 10 11 15 9c-4 3-7 6-8.5 11.5C14 20 20 14 20 3z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3C11 3 4 8 4 16c0 2 .5 3.5 1 4.5C6 15 10 11 15 9c-4 3-7 6-8.5 11.5C14 20 20 14 20 3z'/%3E%3C/svg%3E") center / contain no-repeat; }
+.discipline:nth-child(1) { --dot: var(--lav); }
+.discipline:nth-child(2) { --dot: #C8AE93; }
+.discipline:nth-child(3) { --dot: var(--lav); }
+.discipline:nth-child(4) { --dot: #C8AE93; }
+.discipline:nth-child(5) { --dot: var(--lav); }
+.discipline:nth-child(6) { --dot: #C8AE93; }
+.discipline::before { background: var(--pink); }
+
+/* Softer cards and pictures */
+.card .thumb, .mini img, .about img, .cover img, .cover .video { border-radius: 18px; }
+.card .thumb img { border-radius: inherit; }
+.about img { background: var(--lav-soft); box-shadow: 10px 10px 0 var(--lav); }
+.filter[aria-pressed="true"] { background: var(--ink); }
+.filter { background: var(--white); }
+
+/* Hero word treatments in macaron colours */
+.w-graphic { background: var(--m-pink); color: var(--ink); }
+.w-illustration path { stroke: var(--pink); }
+.w-ui { background: var(--tea); border-color: var(--ink); }
+.w-photo { background: var(--tea-soft); }
+.w-3d { color: var(--tea-soft); text-shadow: 0.02em 0.02em 0 var(--ink), 0.04em 0.04em 0 var(--ink), 0.06em 0.06em 0 var(--lav), 0.08em 0.08em 0 var(--lav); }
+.cursor-ring.is-label { background: var(--m-pink); border-color: var(--m-pink); color: var(--ink); }
+.cursor-ring { border-color: var(--ink); }
+
+@media (max-width: 900px) {
+  .hero { padding-bottom: 260px; }
+  .scene { width: 220px; right: 50%; translate: 50% 0; bottom: 24px; }
+}
+
+
+/* ================= Mountain journey ================= */
+/* Ridge silhouettes on top of each colour band; the back ridge drifts on scroll */
+.ridges { position: absolute; left: 0; right: 0; bottom: 100%; height: clamp(56px, 8vw, 120px); pointer-events: none; overflow: hidden; }
+.ridge { position: absolute; left: 0; width: 100%; height: 100%; bottom: 0; display: block; }
+.ridge-back { transform: translateY(var(--rb, 0px)); }
+#work .ridge-front path { fill: var(--tea-soft); }
+#work .ridge-back path { fill: color-mix(in srgb, var(--tea) 55%, var(--paper)); }
+#about .ridge-front path { fill: var(--lav-soft); }
+#about .ridge-back path { fill: color-mix(in srgb, var(--lav) 55%, var(--tea-soft)); }
+#contact .ridge-front path { fill: var(--tea-soft); }
+#contact .ridge-back path { fill: color-mix(in srgb, var(--tea) 70%, var(--lav-soft)); }
+
+/* The hero ram looks at the pointer and answers a click */
+.hero h1, .hero-foot { pointer-events: none; }
+.hero h1 a, .hero-foot p { pointer-events: auto; }
+.ram { pointer-events: bounding-box; cursor: pointer; transform-box: fill-box; transform-origin: 50% 60%; transition: rotate .4s cubic-bezier(.2,.7,.2,1); }
+.ram.hop { animation: hop .55s cubic-bezier(.3,1.6,.5,1); }
+@keyframes hop { 0%, 100% { translate: 0 0; } 40% { translate: 0 -14px; } }
+.bubble {
+  position: absolute; z-index: 3; max-width: 240px; margin: 0;
+  padding: 10px 14px; border-radius: 18px; border: 1.5px solid var(--ink);
+  background: var(--white); color: var(--ink); font-size: 15px; line-height: 1.4;
+  box-shadow: 4px 4px 0 var(--lav);
+  opacity: 0; transform: translateY(6px) scale(.96); transform-origin: 100% 100%;
+  transition: opacity .25s, transform .3s cubic-bezier(.2,1.4,.4,1); pointer-events: none;
+}
+.bubble.is-on { opacity: 1; transform: none; }
+
+/* Contact: the ram waits on the summit as the moon sets */
+.contact .wrap { position: relative; padding-bottom: clamp(40px, 6vw, 80px); }
+.summit { position: absolute; z-index: 2; right: var(--pad); bottom: 0; width: min(28%, 360px); display: flex; flex-direction: column; align-items: center; }
+.peak { display: block; width: 100%; height: auto; -webkit-mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(to right, transparent, #000 18%, #000 82%, transparent); }
+.peak-moon { transform: translateY(var(--moon, 0px)); }
+.contact .sign { position: static; margin: 0 0 -6px; padding: 6px 14px; border-radius: 999px; background: var(--white); border: 1.5px solid var(--ink); font-size: 14px; color: var(--ink); box-shadow: 3px 3px 0 var(--lav); max-width: none; }
+.contact .big, .contact p, .links { position: relative; z-index: 1; }
+
+@media (max-width: 900px) {
+  .summit { position: relative; right: auto; width: 80%; margin: 40px 0 0 auto; }
+}
+@media (prefers-reduced-motion: reduce) { .ram, .ram.hop { animation: none; transition: none; } }
+
+/* ================= Polish pass ================= */
+main, main.wrap { padding-top: 112px; }
+.page-title { margin-top: clamp(24px, 5vh, 56px); margin-bottom: 16px; }
+.page-intro { max-width: 56ch; margin: 0 0 32px; font-size: clamp(17px, 1.5vw, 20px); color: var(--ink-soft); }
+.project-head { padding-top: clamp(24px, 5vh, 56px); }
+.gallery img { border-radius: 18px; }
+.discipline:first-child { border-top-color: var(--lav); }
+.discipline { border-bottom-color: var(--line); }
+
+/* Work and project pages end in the same rocky band as the home page */
+.site-footer.band { position: relative; margin-top: clamp(80px, 10vw, 140px); padding-top: 48px; background: var(--tea-soft); }
+.site-footer.band .ridge-front path { fill: var(--tea-soft); }
+.site-footer.band .ridge-back path { fill: color-mix(in srgb, var(--tea) 70%, var(--lav-soft)); }
+main[data-project], body[data-page="work"] main { padding-bottom: 0; }
+@media (max-width: 640px) { main, main.wrap { padding-top: 32px; } }
