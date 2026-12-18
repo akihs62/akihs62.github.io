@@ -1,0 +1,403 @@
+/* Christie Lee portfolio: renders pages from content/site.json and content/works.json.
+   The disciplines below must match the "disciplines" options in .pages.yml. */
+
+const DISCIPLINES = [
+  { id: "graphic", word: "posters", cls: "w-graphic", name: "Graphic design",
+    desc: "Posters, typography and layout, and photo compositing.",
+    courses: "Conceptual Design, Basic Typography, Image Manipulation" },
+  { id: "illustration", word: "illustrations", cls: "w-illustration", name: "Illustration",
+    desc: "Digital illustration for characters, editorial pieces and posters.",
+    courses: "Digital Illustration" },
+  { id: "motion", word: "motion graphics", cls: "w-motion", name: "Motion and animation",
+    desc: "Kinetic type, motion graphics and 2D animation.",
+    courses: "Digital Typography, 2D Animation" },
+  { id: "ui-web", word: "interfaces", cls: "w-ui", name: "UI and web",
+    desc: "App redesigns and interactive websites, built with HTML and CSS basics and AI-assisted coding.",
+    courses: "Interface Design, Interactive Web Design, Fundamentals of Web Page" },
+  { id: "photo-video", word: "photos and films", cls: "w-photo", name: "Photo and video",
+    desc: "Portrait and product photography, plus scripting, filming and editing short videos.",
+    courses: "Basic Photography, Applied Photography, Multimedia Video and Audio" },
+  { id: "3d-games", word: "3D worlds", cls: "w-3d", name: "3D and games",
+    desc: "3D modeling from reference and small educational games.",
+    courses: "3D Modeling, Instructional Design" },
+];
+
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+const esc = (s = "") => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const src = (p = "") => /^(https?:)?\/\//.test(p) ? p : p.replace(/^\//, "");
+const byId = id => DISCIPLINES.find(d => d.id === id);
+const disciplineNames = w => (w.disciplines || []).map(id => byId(id)?.name).filter(Boolean).join(", ");
+
+async function load(path) {
+  const res = await fetch(path, { cache: "no-cache" });
+  if (!res.ok) throw new Error(`Could not load ${path}`);
+  return res.json();
+}
+
+async function getData() {
+  const [site, works] = await Promise.all([load("content/site.json"), load("content/works.json")]);
+  return { site, works: (works || []).filter(w => w.published !== false) };
+}
+
+function card(w) {
+  return `<a class="card" data-cursor="View" href="project.html?id=${encodeURIComponent(w.id)}">
+    <div class="thumb"><img src="${esc(src(w.cover))}" alt="" loading="lazy"></div>
+    <h3>${esc(w.title)}</h3>
+    <p class="meta">${esc(disciplineNames(w))}${w.year ? `, ${esc(w.year)}` : ""}</p>
+  </a>`;
+}
+
+function footer(site) {
+  const el = document.querySelector("[data-footer]");
+  if (el) el.innerHTML = `<span>&copy; ${new Date().getFullYear()} ${esc(site.name)}</span><span>Designed and built by ${esc(site.name)}</span>`;
+}
+
+/* ---------- Home ---------- */
+function wordMarkup(d) {
+  if (d.cls === "w-motion") {
+    return [...d.word].map((ch, i) => ch === " " ? " " : `<span class="ch" style="animation-delay:${i * 60}ms">${esc(ch)}</span>`).join("");
+  }
+  if (d.cls === "w-illustration") {
+    return `${esc(d.word)}<svg viewBox="0 0 400 40" preserveAspectRatio="none" aria-hidden="true"><path d="M4 26 C 60 6, 110 38, 170 20 S 290 4, 396 22"/></svg>`;
+  }
+  return esc(d.word);
+}
+
+function startTicker() {
+  const slot = document.querySelector("[data-word]");
+  const btn = document.querySelector("[data-ticker]");
+  if (!slot) return;
+  let i = 0, timer = null, playing = !reduceMotion;
+
+  const render = () => {
+    const d = DISCIPLINES[i];
+    slot.className = `word ${d.cls}`;
+    slot.href = `work.html?d=${d.id}`;
+    slot.innerHTML = wordMarkup(d);
+    slot.setAttribute("aria-label", `${d.word}: see ${d.name} work`);
+    document.querySelectorAll(".discipline").forEach(row => row.classList.toggle("is-current", row.dataset.id === d.id));
+  };
+  const next = () => {
+    if (reduceMotion) { i = (i + 1) % DISCIPLINES.length; render(); return; }
+    slot.classList.add("is-out");
+    setTimeout(() => {
+      i = (i + 1) % DISCIPLINES.length;
+      render();
+      slot.classList.add("is-in");
+      requestAnimationFrame(() => requestAnimationFrame(() => slot.classList.remove("is-in")));
+    }, 260);
+  };
+  const play = () => { clearInterval(timer); timer = setInterval(next, 2600); };
+  const setButton = () => { btn.textContent = reduceMotion ? "Next" : playing ? "Pause" : "Play"; };
+
+  render();
+  if (playing) play();
+  if (btn) {
+    setButton();
+    btn.addEventListener("click", () => {
+      if (reduceMotion) return next();
+      playing = !playing;
+      playing ? (next(), play()) : clearInterval(timer);
+      setButton();
+    });
+  }
+  slot.addEventListener("mouseenter", () => playing && clearInterval(timer));
+  slot.addEventListener("mouseleave", () => playing && play());
+}
+
+function renderHome({ site, works }) {
+  document.querySelector("[data-intro]").textContent = site.intro || "";
+
+  const counts = Object.fromEntries(DISCIPLINES.map(d => [d.id, works.filter(w => (w.disciplines || []).includes(d.id)).length]));
+  document.querySelector("[data-disciplines]").innerHTML = DISCIPLINES.map(d => `
+    <li class="discipline" data-id="${d.id}">
+      <h3>${esc(d.name)}</h3>
+      <p>${esc(d.desc)}<span class="courses">${esc(d.courses)}</span></p>
+      ${(() => { const list = works.filter(w => (w.disciplines || []).includes(d.id)).slice(0, 4);
+        return list.length ? `<div class="strip"><div class="strip-in">${list.map(w => `<a class="mini" data-cursor="View" href="project.html?id=${encodeURIComponent(w.id)}" tabindex="-1"><img src="${esc(src(w.cover))}" alt="" loading="lazy"><span>${esc(w.title)}</span></a>`).join("")}</div></div>` : ""; })()}
+      <span class="see">${counts[d.id] ? `<a data-cursor="See work" href="work.html?d=${d.id}">${counts[d.id]} ${counts[d.id] === 1 ? "project" : "projects"}</a>` : `<a data-cursor="Soon" href="work.html?d=${d.id}">Coming soon</a>`}</span>
+    </li>`).join("");
+
+  const featured = works.filter(w => w.featured).slice(0, 4);
+  document.querySelector("[data-featured]").innerHTML = (featured.length ? featured : works.slice(0, 4)).map(card).join("");
+
+  const photo = document.querySelector("[data-photo]");
+  if (site.photo) { photo.src = src(site.photo); photo.alt = `Portrait of ${site.name}`; } else photo.remove();
+  document.querySelector("[data-about]").innerHTML = (site.about || "").split(/\n\s*\n/).map(p => `<p>${esc(p)}</p>`).join("");
+  document.querySelector("[data-tools]").textContent = site.tools || "";
+  const resume = document.querySelector("[data-resume]");
+  if (site.resume) resume.href = src(site.resume); else resume.remove();
+
+  const mail = document.querySelector("[data-email]");
+  mail.textContent = site.email; mail.href = `mailto:${site.email}`;
+  const links = [["Behance", site.behance], ["LinkedIn", site.linkedin], ["Instagram", site.instagram], ["Xiaohongshu", site.xiaohongshu]]
+    .filter(([, url]) => url);
+  document.querySelector("[data-links]").innerHTML = links.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join("");
+
+  startTicker();
+}
+
+/* ---------- Work ---------- */
+function renderWork({ works }) {
+  const grid = document.querySelector("[data-grid]");
+  const filters = document.querySelector("[data-filters]");
+  const params = new URLSearchParams(location.search);
+  let active = byId(params.get("d")) ? params.get("d") : "all";
+
+  const used = DISCIPLINES.filter(d => works.some(w => (w.disciplines || []).includes(d.id)) || d.id === active);
+  filters.innerHTML = [`<button class="filter" data-f="all">All<span class="n">${works.length}</span></button>`]
+    .concat(used.map(d => {
+      const n = works.filter(w => (w.disciplines || []).includes(d.id)).length;
+      return `<button class="filter" data-f="${d.id}">${esc(d.name)}<span class="n">${n}</span></button>`;
+    })).join("");
+
+  const draw = () => {
+    filters.querySelectorAll(".filter").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.f === active)));
+    const list = active === "all" ? works : works.filter(w => (w.disciplines || []).includes(active));
+    grid.innerHTML = list.length ? list.map(card).join("")
+      : `<p class="empty">No ${esc(byId(active)?.name.toLowerCase() || "")} projects yet. <a class="text-link" href="work.html">See all work</a></p>`;
+    const url = new URL(location); active === "all" ? url.searchParams.delete("d") : url.searchParams.set("d", active);
+    history.replaceState(null, "", url);
+  };
+  filters.addEventListener("click", e => {
+    const b = e.target.closest(".filter"); if (!b) return;
+    active = b.dataset.f; draw();
+  });
+  draw();
+}
+
+/* ---------- Project ---------- */
+function videoEmbed(url) {
+  if (!url) return "";
+  let m = url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/))([\w-]{11})/);
+  if (m) return `<iframe class="video" src="https://www.youtube-nocookie.com/embed/${m[1]}" title="Project video" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  m = url.match(/vimeo\.com\/(\d+)/);
+  if (m) return `<iframe class="video" src="https://player.vimeo.com/video/${m[1]}" title="Project video" allow="fullscreen; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;
+  if (/\.(mp4|webm)$/i.test(url)) return `<video class="video" src="${esc(src(url))}" controls playsinline></video>`;
+  return `<p><a class="text-link" href="${esc(url)}" target="_blank" rel="noopener">Watch the video</a></p>`;
+}
+
+function renderProject({ works }) {
+  const id = new URLSearchParams(location.search).get("id");
+  const idx = works.findIndex(w => w.id === id);
+  const main = document.querySelector("[data-project]");
+  if (idx < 0) {
+    main.innerHTML = `<div class="project-head"><h1>Project not found</h1><p class="summary">This project may have been renamed or unpublished. <a class="text-link" href="work.html">See all work</a></p></div>`;
+    return;
+  }
+  const w = works[idx], next = works[(idx + 1) % works.length];
+  document.title = `${w.title} | Christie Lee`;
+
+  const facts = [["Year", w.year], ["Course or client", w.course], ["My role", w.role], ["Tools", w.tools], ["Discipline", disciplineNames(w)]]
+    .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
+  const block = (title, body) => body ? `<section class="story"><h2>${title}</h2><div class="text">${body}</div></section>` : "";
+  const para = t => t ? `<p>${esc(t)}</p>` : "";
+  const gallery = (w.process || []).filter(p => p.image).map(p =>
+    `<figure><img src="${esc(src(p.image))}" alt="${esc(p.caption || "")}" loading="lazy">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</figure>`).join("");
+  const result = [videoEmbed(w.video), w.link ? `<p><a class="text-link" href="${esc(w.link)}" target="_blank" rel="noopener">Open the project</a></p>` : ""].join("");
+
+  main.innerHTML = `
+    <div class="project-head">
+      <a class="back" href="work.html">All work</a>
+      <h1>${esc(w.title)}</h1>
+      <p class="summary">${esc(w.summary || "")}</p>
+    </div>
+    ${w.cover ? `<figure class="cover"><img src="${esc(src(w.cover))}" alt=""></figure>` : ""}
+    <dl class="facts">${facts}</dl>
+    ${block("The brief", para(w.challenge))}
+    ${block("Process", gallery ? `<div class="gallery">${gallery}</div>` : "")}
+    ${block("Result", result)}
+    ${block("What I learned", para(w.reflection))}
+    ${next && next !== w ? `<a class="next" data-cursor="Next" href="project.html?id=${encodeURIComponent(next.id)}"><small>Next project</small><span>${esc(next.title)}</span></a>` : ""}`;
+}
+
+
+/* ================= Play layer ================= */
+const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+const lerp = (a, b, t) => a + (b - a) * t;
+const pointer = { x: -100, y: -100 };
+addEventListener("pointermove", e => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+
+/* Custom cursor: pink dot + ring that follows with a little lag and changes over things */
+function initCursor() {
+  if (!finePointer) return;
+  const dot = Object.assign(document.createElement("div"), { className: "cursor-dot" });
+  const ring = Object.assign(document.createElement("div"), { className: "cursor-ring", innerHTML: "<span></span>" });
+  document.body.append(dot, ring);
+  document.documentElement.classList.add("has-cursor");
+  const label = ring.firstChild;
+  let rx = -100, ry = -100;
+
+  addEventListener("pointermove", e => {
+    document.documentElement.classList.add("cursor-on");
+    const t = e.target.closest?.("[data-cursor], a, button");
+    const kind = t?.dataset?.cursor || (t ? "link" : "");
+    ring.classList.toggle("is-stamp", kind === "stamp");
+    ring.classList.toggle("is-link", kind === "link");
+    const text = kind && !["stamp", "link"].includes(kind) ? kind : "";
+    ring.classList.toggle("is-label", !!text);
+    if (text) label.textContent = text;
+  }, { passive: true });
+  addEventListener("pointerdown", () => ring.classList.add("is-down"));
+  addEventListener("pointerup", () => ring.classList.remove("is-down"));
+  document.addEventListener("mouseleave", () => document.documentElement.classList.remove("cursor-on"));
+
+  const tick = () => {
+    rx = reduceMotion ? pointer.x : lerp(rx, pointer.x, 0.2);
+    ry = reduceMotion ? pointer.y : lerp(ry, pointer.y, 0.2);
+    dot.style.transform = `translate(${pointer.x}px, ${pointer.y}px)`;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+/* Hero: the letters of "Christie Lee makes" swell toward the pointer (variable font weight and width) */
+function initLetters() {
+  const lead = document.querySelector(".hero .lead");
+  if (!lead || reduceMotion || !finePointer) return;
+  const words = lead.textContent.split(" ");
+  lead.setAttribute("aria-label", lead.textContent);
+  lead.innerHTML = words.map(w => `<span style="white-space:nowrap" aria-hidden="true">${[...w].map(c => `<span class="ch-l">${esc(c)}</span>`).join("")}</span>`).join(" ");
+  const chars = [...lead.querySelectorAll(".ch-l")].map(el => ({ el, v: 0 }));
+  const tick = () => {
+    for (const c of chars) {
+      const r = c.el.getBoundingClientRect();
+      const d = Math.hypot(pointer.x - (r.left + r.width / 2), pointer.y - (r.top + r.height / 2));
+      const target = Math.max(0, 1 - d / 220);
+      c.v = lerp(c.v, target, 0.15);
+      if (Math.abs(c.v - target) > 0.001 || c.v > 0.001) {
+        c.el.style.fontVariationSettings = `"wght" ${700 + 200 * c.v}, "wdth" ${100 + 22 * c.v}`;
+        c.el.style.transform = `translateY(${-0.06 * c.v}em) rotate(${(c.v * 6) * (c.el.textContent.charCodeAt(0) % 2 ? 1 : -1)}deg)`;
+        c.el.style.color = c.v > 0.55 ? "var(--pink)" : "";
+      }
+    }
+    requestAnimationFrame(tick);
+  };
+  tick();
+}
+
+/* Hero: click to stamp riso shapes, Ctrl/Cmd + Z to undo */
+const SHAPES = [
+  `<circle cx="50" cy="50" r="38"/>`,
+  `<path d="M50 6 61 38 95 38 68 58 78 92 50 72 22 92 32 58 5 38 39 38Z"/>`,
+  `<path d="M50 8v84M8 50h84M20 20l60 60M80 20 20 80" stroke-width="12" stroke-linecap="round" fill="none"/>`,
+  `<path d="M10 60c10-30 20-30 30 0s20 30 30 0 20-30 25-10" stroke-width="11" stroke-linecap="round" fill="none"/>`,
+  `<path d="M50 10 92 86H8Z"/>`,
+  `<path d="M70 12a40 40 0 1 0 0 76 32 32 0 1 1 0-76Z"/>`,
+  `<rect x="14" y="14" width="72" height="72" rx="36" ry="10"/>`,
+];
+function initStamps() {
+  const hero = document.querySelector(".hero");
+  const layer = document.querySelector("[data-stamps]");
+  if (!hero || !layer) return;
+  const stack = [];
+  hero.addEventListener("click", e => {
+    if (e.target.closest("a, button")) return;
+    const box = hero.getBoundingClientRect();
+    const color = Math.random() < 0.55 ? "var(--pink)" : "var(--ink)";
+    const shape = SHAPES[Math.floor(Math.random() * SHAPES.length)];
+    const r = Math.round(Math.random() * 60 - 30), size = 0.6 + Math.random() * 0.9;
+    const el = document.createElement("div");
+    el.className = "stamp";
+    el.style.left = `${e.clientX - box.left}px`;
+    el.style.top = `${e.clientY - box.top}px`;
+    el.innerHTML = `<svg viewBox="0 0 100 100" style="--r:${r}deg;--r0:${r - 90}deg;width:${100 * size}px;height:${100 * size}px;left:${-50 * size}px;top:${-50 * size}px;fill:${color};stroke:${color};mix-blend-mode:multiply">${shape}</svg>`;
+    layer.append(el);
+    stack.push(el);
+    if (stack.length > 30) stack.shift().remove();
+  });
+  addEventListener("keydown", e => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "z" && stack.length) {
+      e.preventDefault();
+      const el = stack.pop();
+      el.classList.add("is-gone");
+      setTimeout(() => el.remove(), 260);
+    }
+  });
+}
+
+/* Cards tilt toward the pointer */
+function initTilt() {
+  if (!finePointer || reduceMotion) return;
+  document.addEventListener("pointermove", e => {
+    const card = e.target.closest?.(".card");
+    document.querySelectorAll(".card.is-tilting").forEach(c => { if (c !== card) { c.classList.remove("is-tilting"); c.style.removeProperty("--rx"); c.style.removeProperty("--ry"); } });
+    if (!card) return;
+    const r = card.querySelector(".thumb").getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    card.classList.add("is-tilting");
+    card.style.setProperty("--ry", `${x * 8}deg`);
+    card.style.setProperty("--rx", `${-y * 8}deg`);
+  }, { passive: true });
+}
+
+
+/* Floating nav: highlight follows hover and the current section; hides on scroll down */
+function initNav(page) {
+  const header = document.querySelector(".site-header");
+  const wrap = document.querySelector(".pill-links");
+  if (!header || !wrap) return;
+  const blob = wrap.querySelector(".blob");
+  const links = [...wrap.querySelectorAll("a")];
+  let current = page === "home" ? "" : "work";
+
+  const moveTo = a => {
+    links.forEach(l => l.classList.toggle("is-on", l === a));
+    if (!a) { blob.style.opacity = 0; return; }
+    blob.style.opacity = 1;
+    blob.style.left = `${a.offsetLeft}px`;
+    blob.style.width = `${a.offsetWidth}px`;
+  };
+  const rest = () => moveTo(links.find(l => l.dataset.key === current));
+  links.forEach(a => {
+    a.addEventListener("pointerenter", () => moveTo(a));
+    a.addEventListener("focus", () => moveTo(a));
+  });
+  wrap.addEventListener("pointerleave", rest);
+  wrap.addEventListener("focusout", rest);
+  document.fonts?.ready.then(rest);
+  rest();
+
+  if (page === "home") {
+    const ids = ["work", "about", "contact"];
+    const spy = () => {
+      let on = "";
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top < innerHeight * 0.4) on = id;
+      }
+      if (on !== current) { current = on; if (!wrap.matches(":hover")) rest(); }
+    };
+    addEventListener("scroll", spy, { passive: true });
+    spy();
+  }
+
+  let lastY = scrollY;
+  addEventListener("scroll", () => {
+    const y = scrollY;
+    header.classList.toggle("is-hidden", y > lastY + 4 && y > 300);
+    if (y < lastY - 4 || y < 300) header.classList.remove("is-hidden");
+    lastY = y;
+  }, { passive: true });
+}
+
+/* ---------- Boot ---------- */
+(async () => {
+  const page = document.body.dataset.page;
+  try {
+    const data = await getData();
+    footer(data.site);
+    initCursor();
+    initNav(page);
+    initTilt();
+    if (page === "home") { renderHome(data); initLetters(); initStamps(); }
+    if (page === "work") renderWork(data);
+    if (page === "project") renderProject(data);
+  } catch (err) {
+    console.error(err);
+    const main = document.querySelector("main");
+    if (main) main.insertAdjacentHTML("afterbegin", `<p class="wrap empty">The content didn't load. Refresh the page, or check that content/works.json is valid.</p>`);
+  }
+})();
