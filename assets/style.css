@@ -339,7 +339,6 @@ html.cursor-on .cursor-dot, html.cursor-on .cursor-ring { opacity: 1; }
 .cursor-ring.is-link { width: 56px; height: 56px; margin: -28px 0 0 -28px; border-color: var(--pink); }
 .cursor-ring.is-label { width: 84px; height: 84px; margin: -42px 0 0 -42px; background: var(--pink); border-color: var(--pink); }
 .cursor-ring.is-label span { opacity: 1; }
-.cursor-ring.is-stamp { border-style: dashed; border-color: var(--pink); }
 .cursor-ring.is-down { width: 26px; height: 26px; margin: -13px 0 0 -13px; }
 .cursor-ring.is-label.is-down { width: 72px; height: 72px; margin: -36px 0 0 -36px; }
 
@@ -348,15 +347,6 @@ html.cursor-on .cursor-dot, html.cursor-on .cursor-ring { opacity: 1; }
 .hero h1, .hero-foot { position: relative; z-index: 1; }
 .lead .ch-l { display: inline-block; font-variation-settings: "wght" 700, "wdth" 100; transform-origin: 50% 80%; }
 
-/* Stamps */
-.stamps { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.stamp { position: absolute; width: 0; height: 0; }
-.stamp svg { position: absolute; left: -50px; top: -50px; width: 100px; height: 100px; animation: stamp-in .45s cubic-bezier(.2,1.6,.4,1) both; }
-@keyframes stamp-in { from { transform: scale(.2) rotate(var(--r0)); opacity: 0; } to { transform: scale(1) rotate(var(--r)); opacity: 1; } }
-.stamp.is-gone svg { animation: stamp-out .25s ease forwards; }
-@keyframes stamp-out { to { transform: scale(.4) rotate(var(--r)); opacity: 0; } }
-.hero-foot .hero-hint { font-size: 14px; color: var(--ink-soft); margin: 10px 0 0; }
-.hero-hint kbd { font: inherit; border: 1px solid var(--line); border-radius: 4px; padding: 0 5px; }
 .hero-controls { display: grid; justify-items: end; }
 
 /* "What I do" rows open to show their projects */
@@ -379,6 +369,5 @@ html.cursor-on .cursor-dot, html.cursor-on .cursor-ring { opacity: 1; }
 @media (max-width: 900px) { .hero-controls { justify-items: start; } .discipline .strip { grid-column: 1; grid-row: auto; } .mini { flex-basis: 140px; } }
 @media (hover: none) { .discipline .strip { display: none; } }
 @media (prefers-reduced-motion: reduce) {
-  .stamp svg { animation: none; transform: rotate(var(--r)); }
   .card .thumb { transform: none; }
 }
