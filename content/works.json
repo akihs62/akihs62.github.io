@@ -1,0 +1,82 @@
+[
+  {
+    "id": "pixel-horror-game",
+    "title": "Pixel horror game",
+    "disciplines": ["3d-games", "ui-web"],
+    "year": "2026",
+    "course": "Instructional Design",
+    "role": "UI design and code refinement",
+    "tools": "Pixel art, game engine",
+    "cover": "/uploads/placeholder-pixel-horror.svg",
+    "summary": "A short pixel-art horror game. I redesigned the interface and refined the code so menus, prompts and the inventory feel part of the same dark world.",
+    "challenge": "Replace this with the brief: what the game had to teach or do, and who it was for.",
+    "process": [
+      { "image": "/uploads/placeholder-process.svg", "caption": "Replace with sketches, UI screens or before-and-after shots." }
+    ],
+    "video": "",
+    "link": "",
+    "reflection": "Replace this with what you learned and what you would change next time.",
+    "featured": true,
+    "published": true
+  },
+  {
+    "id": "an-art-gallery",
+    "title": "@N ART GALL3RY",
+    "disciplines": ["ui-web"],
+    "year": "2026",
+    "course": "Interactive Web Design",
+    "role": "Team Ctrl Z",
+    "tools": "HTML, CSS, JavaScript",
+    "cover": "/uploads/placeholder-gallery.svg",
+    "summary": "A dark, quiet gallery website on Leonardo da Vinci, Michelangelo and Raphael, organised as a bubble map so visitors explore by connection instead of by list.",
+    "challenge": "Replace this with the brief and the reason for the bubble-map structure.",
+    "process": [
+      { "image": "/uploads/placeholder-process.svg", "caption": "Replace with the bubble map, wireframes and page designs." }
+    ],
+    "video": "",
+    "link": "",
+    "reflection": "Replace this with what you learned.",
+    "featured": true,
+    "published": true
+  },
+  {
+    "id": "anti-corruption-short-film",
+    "title": "Anti-corruption short film",
+    "disciplines": ["photo-video"],
+    "year": "2026",
+    "course": "Integrity and Anti-Corruption",
+    "role": "Script, filming and editing",
+    "tools": "Camera, Premiere Pro",
+    "cover": "/uploads/placeholder-film.svg",
+    "summary": "A 3 to 5 minute short film in English about the small choices that lead to corruption. I wrote the script, shot it and cut it.",
+    "challenge": "Replace this with the brief and the story idea.",
+    "process": [
+      { "image": "/uploads/placeholder-process.svg", "caption": "Replace with script pages, storyboards and behind-the-scenes stills." }
+    ],
+    "video": "",
+    "link": "",
+    "reflection": "Replace this with what you learned.",
+    "featured": true,
+    "published": true
+  },
+  {
+    "id": "3d-kitchen",
+    "title": "Kitchen in 3ds Max",
+    "disciplines": ["3d-games"],
+    "year": "2026",
+    "course": "3D Modeling",
+    "role": "Individual",
+    "tools": "3ds Max",
+    "cover": "/uploads/placeholder-kitchen.svg",
+    "summary": "A kitchen modeled from a reference photo, matching proportions, materials and light as closely as I could.",
+    "challenge": "Replace this with the reference photo and what was hardest to match.",
+    "process": [
+      { "image": "/uploads/placeholder-process.svg", "caption": "Replace with the reference photo next to your render." }
+    ],
+    "video": "",
+    "link": "",
+    "reflection": "Replace this with what you learned.",
+    "featured": true,
+    "published": true
+  }
+]
