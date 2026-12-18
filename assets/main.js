@@ -66,7 +66,6 @@ function wordMarkup(d) {
 
 function startTicker() {
   const slot = document.querySelector("[data-word]");
-  const btn = document.querySelector("[data-ticker]");
   if (!slot) return;
   let i = 0, timer = null, playing = !reduceMotion;
 
@@ -76,7 +75,6 @@ function startTicker() {
     slot.href = `work.html?d=${d.id}`;
     slot.innerHTML = wordMarkup(d);
     slot.setAttribute("aria-label", `${d.word}: see ${d.name} work`);
-    document.querySelectorAll(".discipline").forEach(row => row.classList.toggle("is-current", row.dataset.id === d.id));
   };
   const next = () => {
     if (reduceMotion) { i = (i + 1) % DISCIPLINES.length; render(); return; }
@@ -89,19 +87,9 @@ function startTicker() {
     }, 260);
   };
   const play = () => { clearInterval(timer); timer = setInterval(next, 2600); };
-  const setButton = () => { btn.textContent = reduceMotion ? "Next" : playing ? "Pause" : "Play"; };
 
   render();
   if (playing) play();
-  if (btn) {
-    setButton();
-    btn.addEventListener("click", () => {
-      if (reduceMotion) return next();
-      playing = !playing;
-      playing ? (next(), play()) : clearInterval(timer);
-      setButton();
-    });
-  }
   slot.addEventListener("mouseenter", () => playing && clearInterval(timer));
   slot.addEventListener("mouseleave", () => playing && play());
 }
