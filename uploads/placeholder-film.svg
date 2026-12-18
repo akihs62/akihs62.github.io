@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000">
-<rect width="1600" height="1000" fill="#FF4F8B"/>
-<g fill="none" stroke="#2234A8" stroke-width="3" opacity=".55"><circle cx="1180" cy="420" r="300"/><circle cx="1260" cy="520" r="300"/></g>
-<text x="90" y="860" font-family="Helvetica, Arial, sans-serif" font-size="96" font-weight="700" fill="#2234A8">Short film</text>
-<text x="94" y="920" font-family="Helvetica, Arial, sans-serif" font-size="32" fill="#2234A8" opacity=".8">Placeholder: replace this image in the editor</text>
+<rect width="1600" height="1000" fill="#E8D8C6"/>
+<g fill="none" stroke="#3E3557" stroke-width="3" opacity=".35"><circle cx="1180" cy="420" r="300"/><circle cx="1260" cy="520" r="300"/></g>
+<text x="90" y="860" font-family="Helvetica, Arial, sans-serif" font-size="96" font-weight="700" fill="#3E3557">Short film</text>
+<text x="94" y="920" font-family="Helvetica, Arial, sans-serif" font-size="32" fill="#3E3557" opacity=".8">Placeholder: replace this image in the editor</text>
 </svg>
