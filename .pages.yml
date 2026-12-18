@@ -1,0 +1,118 @@
+media:
+  input: uploads
+  output: /uploads
+
+content:
+  - name: works
+    label: Works (作品)
+    type: file
+    path: content/works.json
+    list: true
+    fields:
+      - name: id
+        label: Link name (网址用，英文小写和横线，例如 poster-series)
+        type: string
+        required: true
+      - name: title
+        label: Title (标题)
+        type: string
+        required: true
+      - name: disciplines
+        label: Discipline (分类)
+        type: select
+        options:
+          multiple: true
+          values:
+            - { value: graphic, label: Graphic design }
+            - { value: illustration, label: Illustration }
+            - { value: motion, label: Motion and animation }
+            - { value: ui-web, label: UI and web }
+            - { value: photo-video, label: Photo and video }
+            - { value: 3d-games, label: 3D and games }
+      - name: year
+        label: Year (年份)
+        type: string
+      - name: course
+        label: Course or client (课程或客户)
+        type: string
+      - name: role
+        label: My role (你的角色)
+        type: string
+      - name: tools
+        label: Tools (使用工具)
+        type: string
+      - name: cover
+        label: Cover image (封面图，横版)
+        type: image
+      - name: summary
+        label: Summary (一两句介绍)
+        type: text
+      - name: challenge
+        label: The brief (项目要求/挑战)
+        type: text
+      - name: process
+        label: Process images (过程图)
+        type: object
+        list: true
+        fields:
+          - name: image
+            label: Image
+            type: image
+          - name: caption
+            label: Caption (说明)
+            type: string
+      - name: video
+        label: Video link (YouTube 或 Vimeo 链接)
+        type: string
+      - name: link
+        label: Project link (网站或 Behance 链接)
+        type: string
+      - name: reflection
+        label: What I learned (反思)
+        type: text
+      - name: featured
+        label: Show on home page (放在首页精选)
+        type: boolean
+      - name: published
+        label: Published (打勾才会显示在网站上)
+        type: boolean
+        default: true
+
+  - name: site
+    label: About and contact (关于我和联系方式)
+    type: file
+    path: content/site.json
+    fields:
+      - name: name
+        label: Name
+        type: string
+      - name: intro
+        label: Home intro (首页简介)
+        type: text
+      - name: about
+        label: About text (关于我)
+        type: text
+      - name: photo
+        label: Photo (照片或自画像)
+        type: image
+      - name: tools
+        label: Tools (工具)
+        type: string
+      - name: email
+        label: Email
+        type: string
+      - name: behance
+        label: Behance link
+        type: string
+      - name: linkedin
+        label: LinkedIn link
+        type: string
+      - name: instagram
+        label: Instagram link
+        type: string
+      - name: xiaohongshu
+        label: Xiaohongshu link (小红书)
+        type: string
+      - name: resume
+        label: Resume PDF (简历)
+        type: file
