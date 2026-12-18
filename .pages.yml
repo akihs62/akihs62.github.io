@@ -62,8 +62,11 @@ content:
             label: Caption (说明)
             type: string
       - name: video
-        label: Video link (YouTube 或 Vimeo 链接)
+        label: Video link (YouTube 或 Vimeo 链接，会直接在作品页播放)
         type: string
+      - name: video_file
+        label: Video file (或直接上传 mp4，建议 50MB 以下；有填就优先播放这个)
+        type: file
       - name: link
         label: Project link (网站或 Behance 链接)
         type: string
