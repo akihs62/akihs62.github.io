@@ -156,5 +156,33 @@
     "reflection": "This assignment taught me how to move beyond conventional icon design and craft more distinctive, eye-catching visual solutions.",
     "featured": true,
     "published": true
+  },
+  {
+    "id": "TYPOGRAPHY-DESIGN",
+    "title": "TYPOGRAPHY-DESIGN",
+    "disciplines": [
+      "graphic",
+      "illustration"
+    ],
+    "year": "042026",
+    "course": "BASIC TYPOGRAPHY",
+    "role": "DESIGN",
+    "tools": "ADOBE ILLUSTRATER",
+    "cover": "/uploads/ASS2_FINAL DESIGN_画板 1.png",
+    "summary": "An A–Z typeface design inspired by ancient Chinese cities.",
+    "challenge": "I primarily used simplified lines and color blocks to capture the structural aesthetics of traditional Chinese architecture, making the ancient Chinese city theme instantly recognizable.\n\nThe biggest challenge I faced in this assignment was the abundance of similar themes and styles already out there, which made it difficult to break away from clichés and develop a truly distinctive concept.",
+    "process": [
+      {
+        "image": "/uploads/ASS2_FINAL DESIGN_SKETCH、.png",
+        "caption": "SKETCHES"
+      },
+      {
+        "image": "/uploads/ASS2_FINAL DESIGN_画板 1-1.png",
+        "caption": "FINAL OUTCOME"
+      }
+    ],
+    "reflection": "Through this assignment, I learned how to conceptualize and develop an original, innovative design theme.",
+    "featured": true,
+    "published": true
   }
 ]
