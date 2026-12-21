@@ -117,8 +117,9 @@ function renderHome({ site, works }) {
     <li class="discipline" data-id="${d.id}">
       <h3>${esc(d.name)}</h3>
       <p>${esc(d.desc)}<span class="courses">${esc(d.courses)}</span></p>
-      ${(() => { const list = works.filter(w => (w.disciplines || []).includes(d.id)).slice(0, 4);
-        return list.length ? `<div class="strip"><div class="strip-in">${list.map(w => `<a class="mini" data-cursor="View" href="project.html?id=${encodeURIComponent(w.id)}" tabindex="-1"><img src="${esc(src(coverOf(w)))}" alt="" loading="lazy"><span>${esc(w.title)}</span></a>`).join("")}</div></div>` : ""; })()}
+      ${(() => { const list = works.filter(w => (w.disciplines || []).includes(d.id)); /* up to 4 fit; with more, show 3 and a "+N more" tile */
+        const shown = list.length > 4 ? list.slice(0, 3) : list, more = list.length - shown.length;
+        return shown.length ? `<div class="strip"><div class="strip-in">${shown.map(w => `<a class="mini" data-cursor="View" href="project.html?id=${encodeURIComponent(w.id)}" tabindex="-1"><img src="${esc(src(coverOf(w)))}" alt="" loading="lazy"><span>${esc(w.title)}</span></a>`).join("")}${more ? `<a class="mini more" data-cursor="See all" href="work.html?d=${d.id}" tabindex="-1"><b>+${more}</b><span>more ${esc(d.name.toLowerCase())}</span></a>` : ""}</div></div>` : ""; })()}
       <span class="see">${counts[d.id] ? `<a data-cursor="See work" href="work.html?d=${d.id}">${counts[d.id]} ${counts[d.id] === 1 ? "project" : "projects"}</a>` : ""}</span>
     </li>`).join("");
 
