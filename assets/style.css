@@ -522,3 +522,17 @@ main[data-project], body[data-page="work"] main { padding-bottom: 0; }
 .cursor-ring.is-label { width: 76px; height: 76px; margin: -38px 0 0 -38px; border-color: var(--ink); background: var(--lav); color: var(--ink); }
 .cursor-ring.is-down { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
 .cursor-ring.is-label.is-down { width: 68px; height: 68px; margin: -34px 0 0 -34px; }
+
+/* What I do strip: up to four thumbnails share the row evenly, nothing gets cut off */
+.strip-in { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.mini { flex: none; min-width: 0; }
+.mini img { border-radius: 10px; }
+.mini.more {
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 4px;
+  aspect-ratio: 16 / 10; align-self: start; border-radius: 10px;
+  background: var(--lav-soft); border: 1.5px dashed var(--lav); color: var(--ink); text-align: center;
+  transition: background .2s, transform .3s cubic-bezier(.2,.7,.2,1);
+}
+.mini.more b { font-family: var(--display); font-size: 26px; font-weight: 700; line-height: 1; }
+.mini.more span { margin: 0; font-size: 12px; white-space: normal; padding: 0 8px; }
+.mini.more:hover { background: var(--lav); transform: translateY(-4px); }
