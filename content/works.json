@@ -42,5 +42,48 @@
     "reflection": "This project taught me that design is not only about how a page looks, but also about whether it can actually be built. Learning to read code and use AI to understand my mistakes made me a designer who thinks about how an idea becomes real.",
     "featured": true,
     "published": true
+  },
+  {
+    "id": "MY-SELF",
+    "title": "APPLIED PHOTOGRAPHY",
+    "disciplines": [
+      "photo-video"
+    ],
+    "year": "042026",
+    "course": "APPLIED PHOTOGRAPHY",
+    "role": "Photographer/Model",
+    "tools": "Adobe Photoshop / Camera",
+    "cover": "/uploads/LEEWAIXIN_DML19_08.jpg",
+    "summary": "This course centers on creative freedom, allowing us to independently choose and shoot themes that resonate with us.",
+    "challenge": "I chose \"Another Me\" as my theme to explore a darker, more hidden facet of the self, using chiaroscuro lighting and shadow to convey an underlying sense of weight to the viewer.",
+    "process": [
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_01.jpg"
+      },
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_02.jpg"
+      },
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_03.jpg"
+      },
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_04.jpg"
+      },
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_05.jpg"
+      },
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_07.jpg"
+      },
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_09.jpg"
+      },
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_10.jpg"
+      }
+    ],
+    "reflection": "In this project, I still leaned into familiar territory—mostly because I didn't quite dare step outside my comfort zone.",
+    "featured": true,
+    "published": true
   }
 ]
