@@ -248,8 +248,7 @@ function initCursor() {
   document.addEventListener("mouseleave", () => document.documentElement.classList.remove("cursor-on"));
 
   const tick = () => {
-    rx = reduceMotion ? pointer.x : lerp(rx, pointer.x, 0.2);
-    ry = reduceMotion ? pointer.y : lerp(ry, pointer.y, 0.2);
+    rx = pointer.x; ry = pointer.y; /* ring sits exactly on the pointer */
     dot.style.transform = `translate(${pointer.x}px, ${pointer.y}px)`;
     ring.style.transform = `translate(${rx}px, ${ry}px)`;
     requestAnimationFrame(tick);
