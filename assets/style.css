@@ -510,3 +510,6 @@ main[data-project], body[data-page="work"] main { padding-bottom: 0; }
 
 /* Leave room for the forest so trees never sit on the last card's caption */
 #work { padding-bottom: calc(76px + clamp(56px, 8vw, 120px)); }
+
+/* Give the photo breathing room above the Contact ridge */
+#about { padding-bottom: calc(clamp(64px, 10vh, 120px) + clamp(56px, 8vw, 120px) + 24px); }
