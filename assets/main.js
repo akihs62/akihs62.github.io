@@ -40,6 +40,16 @@ async function getData() {
   return { site, works: (works || []).filter(w => w.published !== false) };
 }
 
+/* Year: accepts 2026, 042026, 04/2026, 2026-04 and shows "Apr 2026" */
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function fmtYear(v) {
+  const s = String(v || "").trim();
+  let m = s.match(/^(\d{1,2})[\/.\-\s]?(\d{4})$/) || null, mo, yr;
+  if (m) { mo = +m[1]; yr = m[2]; }
+  else if ((m = s.match(/^(\d{4})[\/.\-\s](\d{1,2})$/))) { yr = m[1]; mo = +m[2]; }
+  return mo >= 1 && mo <= 12 ? `${MONTHS[mo - 1]} ${yr}` : s;
+}
+
 /* Video: a YouTube or Vimeo link, or an uploaded mp4 */
 const ytId = (url = "") => (url.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/))([\w-]{11})/) || [])[1];
 const videoOf = w => w.video_file || w.video || "";
@@ -49,7 +59,7 @@ function card(w) {
   return `<a class="card" data-cursor="${videoOf(w) ? "Play" : "View"}" href="project.html?id=${encodeURIComponent(w.id)}">
     <div class="thumb"><img src="${esc(src(coverOf(w)))}" alt="" loading="lazy">${videoOf(w) ? `<span class="play"><i aria-hidden="true"></i>Video</span>` : ""}</div>
     <h3>${esc(w.title)}</h3>
-    <p class="meta">${esc(disciplineNames(w))}${w.year ? `, ${esc(w.year)}` : ""}</p>
+    <p class="meta">${esc(disciplineNames(w))}${w.year ? `, ${esc(fmtYear(w.year))}` : ""}</p>
   </a>`;
 }
 
@@ -123,7 +133,9 @@ function renderHome({ site, works }) {
   if (site.resume) resume.href = src(site.resume); else resume.remove();
 
   const mail = document.querySelector("[data-email]");
-  mail.textContent = site.email; mail.href = `mailto:${site.email}`;
+  const [user, domain] = (site.email || "").split("@");
+  mail.innerHTML = domain ? `${esc(user)}<wbr><span class="at">@${esc(domain)}</span>` : esc(site.email || "");
+  mail.href = `mailto:${site.email}`;
   const links = [["Behance", site.behance], ["LinkedIn", site.linkedin], ["Instagram", site.instagram], ["Xiaohongshu", site.xiaohongshu]]
     .filter(([, url]) => url);
   document.querySelector("[data-links]").innerHTML = links.map(([n, u]) => `<li><a href="${esc(u)}" target="_blank" rel="noopener">${n}</a></li>`).join("");
@@ -181,7 +193,7 @@ function renderProject({ works }) {
   const w = works[idx], next = works[(idx + 1) % works.length];
   document.title = `${w.title} | Christie Lee`;
 
-  const facts = [["Year", w.year], ["Course or client", w.course], ["My role", w.role], ["Tools", w.tools], ["Discipline", disciplineNames(w)]]
+  const facts = [["Year", fmtYear(w.year)], ["Course or client", w.course], ["My role", w.role], ["Tools", w.tools], ["Discipline", disciplineNames(w)]]
     .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
   const block = (title, body) => body ? `<section class="story"><h2>${title}</h2><div class="text">${body}</div></section>` : "";
   const para = t => t ? `<p>${esc(t)}</p>` : "";
