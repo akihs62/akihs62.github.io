@@ -104,5 +104,56 @@
     "reflection": "Since I already had prior experience creating similar motion graphics, this assignment was more about exploring how to execute different creative themes.",
     "featured": true,
     "published": true
+  },
+  {
+    "id": "Contrast Concept Icon Design",
+    "title": "Contrast Concept Icon Design",
+    "disciplines": [
+      "graphic",
+      "illustration"
+    ],
+    "year": "042026",
+    "course": "Contrast Concept Icon Design",
+    "role": "DESIGN",
+    "tools": "ADOBE ILLUSTRATER",
+    "cover": "/uploads/Whole.png",
+    "summary": "Creating instantly recognizable visual symbols using minimalist black-and-white contrast and clean geometric lines.",
+    "challenge": "The core requirement of this assignment is to select a set of concept words and design a pair of corresponding icons for each word and its antonym.",
+    "process": [
+      {
+        "image": "/uploads/Balance.png",
+        "caption": "BALANCE"
+      },
+      {
+        "image": "/uploads/Tilt.png",
+        "caption": "TILT"
+      },
+      {
+        "image": "/uploads/Broken.png",
+        "caption": "BROKEN"
+      },
+      {
+        "image": "/uploads/Whole-1.png",
+        "caption": "WHOLE"
+      },
+      {
+        "image": "/uploads/很重-1.png",
+        "caption": "HEAVY"
+      },
+      {
+        "image": "/uploads/很轻.png",
+        "caption": "Light"
+      },
+      {
+        "image": "/uploads/自信.png",
+        "caption": "Confidence"
+      },
+      {
+        "image": "/uploads/自卑.png",
+        "caption": "Insecurity"
+      }
+    ],
+    "featured": true,
+    "published": true
   }
 ]
