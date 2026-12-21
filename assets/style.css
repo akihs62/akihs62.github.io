@@ -513,3 +513,12 @@ main[data-project], body[data-page="work"] main { padding-bottom: 0; }
 
 /* Give the photo breathing room above the Contact ridge */
 #about { padding-bottom: calc(clamp(64px, 10vh, 120px) + clamp(56px, 8vw, 120px) + 24px); }
+
+/* Crisp cursor: ring sits exactly on the pointer, firmer line, quick size changes */
+.cursor-dot { width: 6px; height: 6px; margin: -3px 0 0 -3px; background: var(--ink); }
+.cursor-ring { width: 30px; height: 30px; margin: -15px 0 0 -15px; border: 2px solid var(--ink);
+  transition: width .16s ease-out, height .16s ease-out, margin .16s ease-out, background .16s, border-color .16s, opacity .2s; }
+.cursor-ring.is-link { width: 44px; height: 44px; margin: -22px 0 0 -22px; border-color: var(--ink); background: color-mix(in srgb, var(--lav) 45%, transparent); }
+.cursor-ring.is-label { width: 76px; height: 76px; margin: -38px 0 0 -38px; border-color: var(--ink); background: var(--lav); color: var(--ink); }
+.cursor-ring.is-down { width: 22px; height: 22px; margin: -11px 0 0 -11px; }
+.cursor-ring.is-label.is-down { width: 68px; height: 68px; margin: -34px 0 0 -34px; }
