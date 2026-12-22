@@ -453,25 +453,6 @@ function initNav(page) {
   }, { passive: true });
 }
 
-/* Home: switches the whole page between light, dark chocolate and mint themes as each section reaches mid-screen */
-function initScrollTint() {
-  if (document.body.dataset.page !== "home") return;
-  const map = [[".hero", "light"], ["#what-i-do", "light"], ["#work", "dark"], ["#about", "mint"], ["#contact", "dark"]]
-    .map(([s, theme]) => ({ el: document.querySelector(s), theme })).filter(m => m.el);
-  const html = document.documentElement;
-  let current = "", queued = false;
-  const pick = () => {
-    queued = false;
-    const line = innerHeight * 0.5;
-    let theme = map[0].theme;
-    for (const m of map) if (m.el.getBoundingClientRect().top <= line) theme = m.theme;
-    if (theme !== current) { current = theme; html.dataset.theme = theme; }
-  };
-  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(pick); } }, { passive: true });
-  addEventListener("resize", pick);
-  pick();
-}
-
 /* ---------- Boot ---------- */
 (async () => {
   const page = document.body.dataset.page;
@@ -483,7 +464,6 @@ function initScrollTint() {
     initTilt();
     if (page === "home") { renderHome(data); initLetters(); }
     initMountain();
-    initScrollTint();
     if (page === "work") renderWork(data);
     if (page === "project") renderProject(data);
     // Arriving from another page with #about or #contact: jump there once the content has rendered
