@@ -197,7 +197,9 @@ function renderProject({ works }) {
   const facts = [["Year", fmtYear(w.year)], ["Course or client", w.course], ["My role", w.role], ["Tools", w.tools], ["Discipline", disciplineNames(w)]]
     .filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join("");
   const block = (title, body) => body ? `<section class="story"><h2>${title}</h2><div class="text">${body}</div></section>` : "";
-  const para = t => t ? `<p>${esc(t)}</p>` : "";
+  /* adds the missing space in "word.Next sentence" */
+  const tidy = t => String(t || "").replace(/([a-z0-9)][.!?])(?=[A-Z])/g, "$1 ");
+  const para = t => t ? `<p>${esc(tidy(t))}</p>` : "";
   const gallery = (w.process || []).filter(p => p.image).map(p =>
     `<figure><img src="${esc(src(p.image))}" alt="${esc(p.caption || "")}" loading="lazy">${p.caption ? `<figcaption>${esc(p.caption)}</figcaption>` : ""}</figure>`).join("");
   const vid = videoOf(w);
@@ -207,7 +209,7 @@ function renderProject({ works }) {
     <div class="project-head">
       <a class="back" href="work.html">All work</a>
       <h1>${esc(w.title)}</h1>
-      <p class="summary">${esc(w.summary || "")}</p>
+      <p class="summary">${esc(tidy(w.summary))}</p>
     </div>
     ${vid ? `<figure class="cover">${videoEmbed(vid, w.cover)}</figure>` : coverOf(w) ? `<figure class="cover"><img src="${esc(src(coverOf(w)))}" alt=""></figure>` : ""}
     <dl class="facts">${facts}</dl>
@@ -216,8 +218,43 @@ function renderProject({ works }) {
     ${block("Result", result)}
     ${block("What I learned", para(w.reflection))}
     ${next && next !== w ? `<a class="next" data-cursor="Next" href="project.html?id=${encodeURIComponent(next.id)}"><small>Next project</small><span>${esc(next.title)}</span></a>` : ""}`;
+  initLightbox(main);
 }
 
+/* Project gallery: click an image to see it large; arrow keys and Esc work */
+function initLightbox(root) {
+  const imgs = [...root.querySelectorAll(".gallery img")];
+  if (!imgs.length) return;
+  document.querySelector(".lightbox")?.remove();
+  const box = document.createElement("div");
+  box.className = "lightbox" + (imgs.length < 2 ? " single" : "");
+  box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "Image viewer");
+  box.innerHTML = `<button class="lb-close" aria-label="Close">&times;</button><button class="lb-prev" aria-label="Previous image">&lsaquo;</button><img alt=""><button class="lb-next" aria-label="Next image">&rsaquo;</button><p class="lb-cap"></p>`;
+  document.body.append(box);
+  const big = box.querySelector("img"), cap = box.querySelector(".lb-cap");
+  let i = 0, last = null;
+  const show = n => {
+    i = (n + imgs.length) % imgs.length;
+    big.src = imgs[i].currentSrc || imgs[i].src; big.alt = imgs[i].alt;
+    cap.textContent = [imgs[i].alt, imgs.length > 1 ? `${i + 1} / ${imgs.length}` : ""].filter(Boolean).join("  ·  ");
+  };
+  const open = n => { last = document.activeElement; show(n); box.classList.add("is-open"); document.documentElement.classList.add("lb-lock"); box.querySelector(".lb-close").focus(); };
+  const close = () => { box.classList.remove("is-open"); document.documentElement.classList.remove("lb-lock"); last?.focus?.(); };
+  imgs.forEach((im, n) => {
+    im.tabIndex = 0; im.setAttribute("role", "button"); im.dataset.cursor = "Zoom";
+    im.addEventListener("click", () => open(n));
+    im.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(n); } });
+  });
+  box.addEventListener("click", e => { if (e.target === box || e.target.closest(".lb-close")) close(); });
+  box.querySelector(".lb-prev").addEventListener("click", () => show(i - 1));
+  box.querySelector(".lb-next").addEventListener("click", () => show(i + 1));
+  addEventListener("keydown", e => {
+    if (!box.classList.contains("is-open")) return;
+    if (e.key === "Escape") close();
+    else if (e.key === "ArrowLeft") show(i - 1);
+    else if (e.key === "ArrowRight") show(i + 1);
+  });
+}
 
 /* ================= Play layer ================= */
 const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
