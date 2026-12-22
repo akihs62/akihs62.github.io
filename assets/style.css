@@ -1,24 +1,24 @@
 /* Christie Lee portfolio
    Palette: riso duotone on cool paper */
 :root {
-  --paper: #F6F3FB;
+  --paper: #F3FAF6;
   --white: #FFFFFF;
-  --ink: #3E3557;      /* deep lavender: all text */
-  --ink-soft: #6E6688;
-  --pink: #9B86D6;     /* lavender accent: lines, cursor, underlines */
-  --line: #E2DCEF;
-  /* lavender milk tea: one main colour, one support colour */
-  --lav: #C9B8EC;
-  --lav-soft: #E4DBF7;
-  --tea: #E8D8C6;
-  --tea-soft: #F3EADF;
+  --ink: #3D2922;      /* dark chocolate: all text */
+  --ink-soft: #7B635A;
+  --pink: #3E9E83;     /* mint accent: lines, cursor, underlines */
+  --line: #D5EAE0;
+  /* mint chocolate: mint is the main colour, chocolate the support */
+  --lav: #A9E2CC;
+  --lav-soft: #D7F2E6;
+  --tea: #D8C1B2;
+  --tea-soft: #EFE3DA;
   --m-pink: var(--lav);
   --m-lav: var(--lav-soft);
   --m-mint: var(--tea);
   --m-lemon: var(--tea-soft);
   --m-sky: var(--lav-soft);
   --m-peach: var(--tea);
-  --cream: #FFF6EC;
+  --cream: #FFF7EE;
   --display: "Archivo", system-ui, sans-serif;
   --body: "Instrument Sans", system-ui, sans-serif;
   --pad: clamp(20px, 5vw, 72px);
@@ -394,7 +394,7 @@ body {
 .pill { box-shadow: 4px 4px 0 var(--lav); }
 
 /* Ram silhouette in a moon, beside the hero title */
-:root { --ram: #8E7CC3; }
+:root { --ram: #5B3B2F; }
 .scene {
   position: absolute; z-index: 0; pointer-events: none;
   right: var(--pad); bottom: 8%; width: min(30%, 380px); height: auto;
@@ -413,11 +413,11 @@ body[data-page="home"] .site-footer { background: var(--tea-soft); }
 .discipline h3 { display: flex; align-items: center; gap: 14px; }
 .discipline h3::before { content: ""; flex: none; width: 20px; height: 20px; background: var(--dot, var(--lav)); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3C11 3 4 8 4 16c0 2 .5 3.5 1 4.5C6 15 10 11 15 9c-4 3-7 6-8.5 11.5C14 20 20 14 20 3z'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M20 3C11 3 4 8 4 16c0 2 .5 3.5 1 4.5C6 15 10 11 15 9c-4 3-7 6-8.5 11.5C14 20 20 14 20 3z'/%3E%3C/svg%3E") center / contain no-repeat; }
 .discipline:nth-child(1) { --dot: var(--lav); }
-.discipline:nth-child(2) { --dot: #C8AE93; }
+.discipline:nth-child(2) { --dot: #A07A66; }
 .discipline:nth-child(3) { --dot: var(--lav); }
-.discipline:nth-child(4) { --dot: #C8AE93; }
+.discipline:nth-child(4) { --dot: #A07A66; }
 .discipline:nth-child(5) { --dot: var(--lav); }
-.discipline:nth-child(6) { --dot: #C8AE93; }
+.discipline:nth-child(6) { --dot: #A07A66; }
 .discipline::before { background: var(--pink); }
 
 /* Softer cards and pictures */
@@ -501,8 +501,8 @@ main[data-project], body[data-page="work"] main { padding-bottom: 0; }
 
 /* About: pine forest drawn as a repeating tile so trees keep their shape on wide screens */
 #about .ridges.pines .ridge { background-repeat: repeat-x; background-position: left bottom; background-size: auto 100%; }
-#about .ridges.pines .ridge-back { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120'%3E%3Cpath fill='%23DCCEE6' d='M23.7 17.9 L11.0 57.1 L19.1 47.5 L8.4 83.2 L18.5 68.4 L6.2 105.0 L41.3 105.0 L29.0 68.4 L39.1 83.2 L28.4 47.5 L36.5 57.1Z M72.6 18.0 L59.6 57.2 L67.9 47.6 L56.9 83.3 L67.3 68.5 L54.6 105.0 L90.6 105.0 L78.0 68.5 L88.4 83.3 L77.3 47.6 L85.7 57.2Z M98.3 31.7 L87.2 64.7 L94.3 56.6 L84.9 86.7 L93.7 74.2 L83.0 105.0 L113.5 105.0 L102.8 74.2 L111.6 86.7 L102.2 56.6 L109.3 64.7Z M152.8 10.0 L140.8 52.7 L148.5 42.3 L138.3 81.2 L147.9 65.1 L136.2 105.0 L169.4 105.0 L157.8 65.1 L167.3 81.2 L157.2 42.3 L164.8 52.7Z M192.3 42.7 L183.6 70.7 L189.1 63.9 L181.8 89.4 L188.7 78.8 L180.3 105.0 L204.2 105.0 L195.8 78.8 L202.7 89.4 L195.4 63.9 L200.9 70.7Z M237.1 54.3 L230.5 77.1 L234.7 71.6 L229.2 92.3 L234.4 83.7 L228.1 105.0 L246.2 105.0 L239.8 83.7 L245.0 92.3 L239.5 71.6 L243.7 77.1Z M274.4 9.2 L260.5 52.3 L269.4 41.8 L257.6 81.0 L268.7 64.8 L255.2 105.0 L293.6 105.0 L280.1 64.8 L291.2 81.0 L279.4 41.8 L288.4 52.3Z M0 104 H300 V120 H0Z'/%3E%3C/svg%3E"); background-position: 110px bottom; }
-#about .ridges.pines .ridge-front { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 120'%3E%3Cpath fill='%23E4DBF7' d='M24.0 44.9 L14.6 72.0 L20.6 65.4 L12.7 90.0 L20.1 79.8 L11.0 105.0 L36.9 105.0 L27.8 79.8 L35.3 90.0 L27.4 65.4 L33.4 72.0Z M101.4 60.1 L94.2 80.3 L98.8 75.4 L92.7 93.8 L98.4 86.1 L91.4 105.0 L111.3 105.0 L104.3 86.1 L110.1 93.8 L104.0 75.4 L108.6 80.3Z M179.2 50.6 L170.9 75.1 L176.2 69.1 L169.2 91.4 L175.8 82.2 L167.8 105.0 L190.6 105.0 L182.6 82.2 L189.2 91.4 L182.2 69.1 L187.5 75.1Z M230.1 66.9 L224.4 84.0 L228.1 79.9 L223.3 95.5 L227.8 89.0 L222.3 105.0 L237.9 105.0 L232.4 89.0 L236.9 95.5 L232.1 79.9 L235.8 84.0Z M308.6 64.8 L302.1 82.9 L306.2 78.5 L300.8 94.9 L305.9 88.1 L299.6 105.0 L317.5 105.0 L311.2 88.1 L316.4 94.9 L310.9 78.5 L315.0 82.9Z M0 104 H340 V120 H0Z'/%3E%3C/svg%3E"); }
+#about .ridges.pines .ridge-back { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 120'%3E%3Cpath fill='%23C2E6D6' d='M23.7 17.9 L11.0 57.1 L19.1 47.5 L8.4 83.2 L18.5 68.4 L6.2 105.0 L41.3 105.0 L29.0 68.4 L39.1 83.2 L28.4 47.5 L36.5 57.1Z M72.6 18.0 L59.6 57.2 L67.9 47.6 L56.9 83.3 L67.3 68.5 L54.6 105.0 L90.6 105.0 L78.0 68.5 L88.4 83.3 L77.3 47.6 L85.7 57.2Z M98.3 31.7 L87.2 64.7 L94.3 56.6 L84.9 86.7 L93.7 74.2 L83.0 105.0 L113.5 105.0 L102.8 74.2 L111.6 86.7 L102.2 56.6 L109.3 64.7Z M152.8 10.0 L140.8 52.7 L148.5 42.3 L138.3 81.2 L147.9 65.1 L136.2 105.0 L169.4 105.0 L157.8 65.1 L167.3 81.2 L157.2 42.3 L164.8 52.7Z M192.3 42.7 L183.6 70.7 L189.1 63.9 L181.8 89.4 L188.7 78.8 L180.3 105.0 L204.2 105.0 L195.8 78.8 L202.7 89.4 L195.4 63.9 L200.9 70.7Z M237.1 54.3 L230.5 77.1 L234.7 71.6 L229.2 92.3 L234.4 83.7 L228.1 105.0 L246.2 105.0 L239.8 83.7 L245.0 92.3 L239.5 71.6 L243.7 77.1Z M274.4 9.2 L260.5 52.3 L269.4 41.8 L257.6 81.0 L268.7 64.8 L255.2 105.0 L293.6 105.0 L280.1 64.8 L291.2 81.0 L279.4 41.8 L288.4 52.3Z M0 104 H300 V120 H0Z'/%3E%3C/svg%3E"); background-position: 110px bottom; }
+#about .ridges.pines .ridge-front { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 340 120'%3E%3Cpath fill='%23D7F2E6' d='M24.0 44.9 L14.6 72.0 L20.6 65.4 L12.7 90.0 L20.1 79.8 L11.0 105.0 L36.9 105.0 L27.8 79.8 L35.3 90.0 L27.4 65.4 L33.4 72.0Z M101.4 60.1 L94.2 80.3 L98.8 75.4 L92.7 93.8 L98.4 86.1 L91.4 105.0 L111.3 105.0 L104.3 86.1 L110.1 93.8 L104.0 75.4 L108.6 80.3Z M179.2 50.6 L170.9 75.1 L176.2 69.1 L169.2 91.4 L175.8 82.2 L167.8 105.0 L190.6 105.0 L182.6 82.2 L189.2 91.4 L182.2 69.1 L187.5 75.1Z M230.1 66.9 L224.4 84.0 L228.1 79.9 L223.3 95.5 L227.8 89.0 L222.3 105.0 L237.9 105.0 L232.4 89.0 L236.9 95.5 L232.1 79.9 L235.8 84.0Z M308.6 64.8 L302.1 82.9 L306.2 78.5 L300.8 94.9 L305.9 88.1 L299.6 105.0 L317.5 105.0 L311.2 88.1 L316.4 94.9 L310.9 78.5 L315.0 82.9Z M0 104 H340 V120 H0Z'/%3E%3C/svg%3E"); }
 
 /* Contact: keep the email clear of the summit illustration */
 @media (min-width: 901px) { .contact .big { max-width: calc(100% - min(28%, 360px) - 32px); } }
@@ -536,3 +536,42 @@ main[data-project], body[data-page="work"] main { padding-bottom: 0; }
 .mini.more b { font-family: var(--display); font-size: 26px; font-weight: 700; line-height: 1; }
 .mini.more span { margin: 0; font-size: 12px; white-space: normal; padding: 0 8px; }
 .mini.more:hover { background: var(--lav); transform: translateY(-4px); }
+
+/* Project process gallery: two columns, click to enlarge */
+.story .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.story .gallery figure:first-child:nth-last-child(odd) { grid-column: 1 / -1; }
+.gallery img { width: 100%; border-radius: 14px; cursor: zoom-in; transition: transform .3s cubic-bezier(.2,.7,.2,1), box-shadow .3s; }
+.gallery img:hover { transform: translateY(-4px); box-shadow: 6px 6px 0 var(--lav); }
+.gallery img:focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; }
+@media (max-width: 700px) { .story .gallery { grid-template-columns: 1fr; } }
+
+/* Image viewer */
+.lightbox { position: fixed; inset: 0; z-index: 90; display: none; place-items: center; padding: 64px 84px;
+  background: color-mix(in srgb, var(--ink) 90%, transparent); }
+.lightbox.is-open { display: grid; animation: lb-in .2s ease-out; }
+@keyframes lb-in { from { opacity: 0; } }
+.lightbox img { max-width: 100%; max-height: calc(100vh - 150px); object-fit: contain; border-radius: 12px; }
+.lightbox button { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+  border: 0; background: var(--cream); color: var(--ink); font: 500 30px/1 var(--body); cursor: pointer; }
+.lightbox button:hover { background: var(--lav); }
+.lightbox button:focus-visible { outline: 3px solid var(--lav); outline-offset: 3px; }
+.lb-close { top: 16px; right: 16px; }
+.lb-prev, .lb-next { top: 50%; translate: 0 -50%; }
+.lb-prev { left: 16px; } .lb-next { right: 16px; }
+.lightbox.single .lb-prev, .lightbox.single .lb-next { display: none; }
+.lb-cap { position: absolute; left: 0; right: 0; bottom: 20px; margin: 0; padding: 0 80px; text-align: center; color: var(--cream); font-size: 15px; }
+html.lb-lock { overflow: hidden; }
+@media (max-width: 600px) {
+  .lightbox { padding: 72px 12px 96px; }
+  .lb-prev, .lb-next { top: auto; bottom: 16px; translate: none; }
+  .lb-cap { bottom: 32px; }
+}
+
+/* Phones: the menu pill fits the screen, and links are easier to tap */
+@media (max-width: 420px) {
+  .pill { max-width: calc(100vw - 16px); }
+  .pill-name { padding: 0 10px 0 12px; font-size: 15px; gap: 8px; }
+}
+@media (hover: none) {
+  .contact a, .site-footer a { display: inline-block; padding-block: 10px; }
+}
