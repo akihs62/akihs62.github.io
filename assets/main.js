@@ -453,6 +453,39 @@ function initNav(page) {
   }, { passive: true });
 }
 
+/* Home: each section has its own mint chocolate colour; the page blends between them as you scroll */
+function initScrollTint() {
+  if (document.body.dataset.page !== "home") return;
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t);
+  const rgb = c => `rgb(${c.map(Math.round).join(",")})`;
+  const stops = [
+    [".hero", "#F3FAF6"],        // mint white
+    ["#what-i-do", "#E4F5EC"],   // pale mint
+    ["#work", "#EFE3DA"],        // milk chocolate
+    ["#about", "#D3F0E3"],       // mint
+    ["#contact", "#F2E6DC"]      // cocoa cream
+  ].map(([s, c]) => ({ el: document.querySelector(s), c: hex(c) })).filter(s => s.el);
+  const mint = hex("#A9E2CC");
+  const root = document.documentElement.style;
+  let queued = false;
+  const paint = () => {
+    queued = false;
+    const line = innerHeight * 0.6, band = innerHeight * 0.5;
+    let col = stops[0].c;
+    for (let j = 1; j < stops.length; j++) {
+      const top = stops[j].el.getBoundingClientRect().top;
+      col = mix(col, stops[j].c, Math.min(1, Math.max(0, (line - (top - band / 2)) / band)));
+    }
+    root.setProperty("--bg", rgb(col));
+    root.setProperty("--ridge-back", rgb(mix(col, mint, 0.45)));
+    root.setProperty("--ridge-mid", rgb(mix(col, mint, 0.2)));
+  };
+  addEventListener("scroll", () => { if (!queued) { queued = true; requestAnimationFrame(paint); } }, { passive: true });
+  addEventListener("resize", paint);
+  paint();
+}
+
 /* ---------- Boot ---------- */
 (async () => {
   const page = document.body.dataset.page;
@@ -464,6 +497,7 @@ function initNav(page) {
     initTilt();
     if (page === "home") { renderHome(data); initLetters(); }
     initMountain();
+    initScrollTint();
     if (page === "work") renderWork(data);
     if (page === "project") renderProject(data);
     // Arriving from another page with #about or #contact: jump there once the content has rendered
