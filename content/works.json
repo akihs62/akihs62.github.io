@@ -1,190 +1,190 @@
 [
-  {
-    "id": "WEB-DESIGN",
-    "title": "FUNDAMENTALS OF WEB PAGE",
-    "disciplines": [
-      "ui-web",
-      "graphic"
-    ],
-    "year": "042026",
-    "course": "FUNDAMENTALS OF WEB PAGE",
-    "role": "DESIGN UI-UX / WEBSITE DEVELOPER",
-    "tools": "Figma / Phoenix code / ChatGPT / Claude / Gemini",
-    "cover": "/uploads/HOME PAGE.png",
-    "summary": "A photography studio website with five main pages and three sub-pages, built to learn how a design becomes working HTML and CSS.",
-    "challenge": "Turn a static page design into a real, working website, while keeping it easy for visitors to find their way around.This project showed me how a design gets built in HTML and CSS. It also taught me to design for the person using the site: clear buttons, consistent layouts and simple navigation.",
-    "process": [
-      {
-        "image": "/uploads/HOME PAGE-1.png"
-      },
-      {
-        "image": "/uploads/ABOUT PAGE.png"
-      },
-      {
-        "image": "/uploads/WORKS-MAIN PAGE.png"
-      },
-      {
-        "image": "/uploads/Press Page.png"
-      },
-      {
-        "image": "/uploads/CONTACT PAGE.png"
-      },
-      {
-        "image": "/uploads/WORKS-SUB PAGE VIDEOGRAPHY.png"
-      },
-      {
-        "image": "/uploads/WORKS-SUB PAGE PHOTOGRAPHY.png"
-      },
-      {
-        "image": "/uploads/WORKS-SUB PAGE ADVERTISING DESIGN.png"
-      }
-    ],
-    "reflection": "This project taught me that design is not only about how a page looks, but also about whether it can actually be built. Learning to read code and use AI to understand my mistakes made me a designer who thinks about how an idea becomes real.",
-    "featured": true,
-    "published": true
-  },
-  {
-    "id": "MY-SELF",
-    "title": "APPLIED PHOTOGRAPHY",
-    "disciplines": [
-      "photo-video"
-    ],
-    "year": "042026",
-    "course": "APPLIED PHOTOGRAPHY",
-    "role": "Photographer/Model",
-    "tools": "Adobe Photoshop / Camera",
-    "cover": "/uploads/LEEWAIXIN_DML19_08.jpg",
-    "summary": "This course centers on creative freedom, allowing us to independently choose and shoot themes that resonate with us.",
-    "challenge": "I chose \"Another Me\" as my theme to explore a darker, more hidden facet of the self, using chiaroscuro lighting and shadow to convey an underlying sense of weight to the viewer.",
-    "process": [
-      {
-        "image": "/uploads/LEEWAIXIN_DML19_01.jpg"
-      },
-      {
-        "image": "/uploads/LEEWAIXIN_DML19_02.jpg"
-      },
-      {
-        "image": "/uploads/LEEWAIXIN_DML19_03.jpg"
-      },
-      {
-        "image": "/uploads/LEEWAIXIN_DML19_04.jpg"
-      },
-      {
-        "image": "/uploads/LEEWAIXIN_DML19_05.jpg"
-      },
-      {
-        "image": "/uploads/LEEWAIXIN_DML19_07.jpg"
-      },
-      {
-        "image": "/uploads/LEEWAIXIN_DML19_09.jpg"
-      },
-      {
-        "image": "/uploads/LEEWAIXIN_DML19_10.jpg"
-      }
-    ],
-    "reflection": "In this project, I still leaned into familiar territory—mostly because I didn't quite dare step outside my comfort zone.",
-    "featured": true,
-    "published": true
-  },
-  {
-    "id": "MOTION-GRAPHIC",
-    "title": "MOTION-GRAPHIC",
-    "disciplines": [
-      "graphic",
-      "motion",
-      "photo-video"
-    ],
-    "year": "042026",
-    "course": "DIGITAL TYPOGRAPHY",
-    "role": "MOTION GRAPHIC DESIGN / VIDEO EDIT",
-    "tools": "ADOBE AFTER EFFECT",
-    "cover": "/uploads/Screenshot 2026-12-21 170119.png",
-    "summary": "The focus is on using geometric motion graphics to guide viewer attention and make key information stand out from the frame.",
-    "challenge": "This assignment is divided into three parts: creating an animated video intro, producing a beat-synced kinetic typography lyric video, and crafting a short animation using basic geometric shapes.",
-    "video_file": "/uploads/ASS 1_1.mp4",
-    "link": "https://www.behance.net/gallery/257441271/Digital-Typography-Motion-Graphic",
-    "reflection": "Since I already had prior experience creating similar motion graphics, this assignment was more about exploring how to execute different creative themes.",
-    "featured": true,
-    "published": true
-  },
-  {
-    "id": "Contrast Concept Icon Design",
-    "title": "Contrast Concept Icon Design",
-    "disciplines": [
-      "graphic",
-      "illustration"
-    ],
-    "year": "042026",
-    "course": "Contrast Concept Icon Design",
-    "role": "DESIGN",
-    "tools": "ADOBE ILLUSTRATER",
-    "cover": "/uploads/Whole.png",
-    "summary": "Creating instantly recognizable visual symbols using minimalist black-and-white contrast and clean geometric lines.",
-    "challenge": "The core requirement of this assignment is to select a set of concept words and design a pair of corresponding icons for each word and its antonym.",
-    "process": [
-      {
-        "image": "/uploads/Balance.png",
-        "caption": "BALANCE"
-      },
-      {
-        "image": "/uploads/Tilt.png",
-        "caption": "TILT"
-      },
-      {
-        "image": "/uploads/Broken.png",
-        "caption": "BROKEN"
-      },
-      {
-        "image": "/uploads/Whole-1.png",
-        "caption": "WHOLE"
-      },
-      {
-        "image": "/uploads/很重-1.png",
-        "caption": "HEAVY"
-      },
-      {
-        "image": "/uploads/很轻.png",
-        "caption": "Light"
-      },
-      {
-        "image": "/uploads/自信.png",
-        "caption": "Confidence"
-      },
-      {
-        "image": "/uploads/自卑.png",
-        "caption": "Insecurity"
-      }
-    ],
-    "reflection": "This assignment taught me how to move beyond conventional icon design and craft more distinctive, eye-catching visual solutions.",
-    "featured": true,
-    "published": true
-  },
-  {
-    "id": "TYPOGRAPHY-DESIGN",
-    "title": "TYPOGRAPHY-DESIGN",
-    "disciplines": [
-      "graphic",
-      "illustration"
-    ],
-    "year": "042026",
-    "course": "BASIC TYPOGRAPHY",
-    "role": "DESIGN",
-    "tools": "ADOBE ILLUSTRATER",
-    "cover": "/uploads/ASS2_FINAL DESIGN_画板 1.png",
-    "summary": "An A–Z typeface design inspired by ancient Chinese cities.",
-    "challenge": "I primarily used simplified lines and color blocks to capture the structural aesthetics of traditional Chinese architecture, making the ancient Chinese city theme instantly recognizable.\n\nThe biggest challenge I faced in this assignment was the abundance of similar themes and styles already out there, which made it difficult to break away from clichés and develop a truly distinctive concept.",
-    "process": [
-      {
-        "image": "/uploads/ASS2_FINAL DESIGN_SKETCH、.png",
-        "caption": "SKETCHES"
-      },
-      {
-        "image": "/uploads/ASS2_FINAL DESIGN_画板 1-1.png",
-        "caption": "FINAL OUTCOME"
-      }
-    ],
-    "reflection": "Through this assignment, I learned how to conceptualize and develop an original, innovative design theme.",
-    "featured": true,
-    "published": true
-  }
+    {
+        "id": "WEB-DESIGN",
+        "title": "Fundamentals of Web Page",
+        "disciplines": [
+            "ui-web",
+            "graphic"
+        ],
+        "year": "042026",
+        "course": "Fundamentals of Web Page",
+        "role": "UI/UX design, website development",
+        "tools": "Figma, Phoenix Code, ChatGPT, Claude, Gemini",
+        "cover": "/uploads/HOME PAGE.png",
+        "summary": "A photography studio website with five main pages and three sub-pages, built to learn how a design becomes working HTML and CSS.",
+        "challenge": "Turn a static page design into a real, working website, while keeping it easy for visitors to find their way around.This project showed me how a design gets built in HTML and CSS. It also taught me to design for the person using the site: clear buttons, consistent layouts and simple navigation.",
+        "process": [
+            {
+                "image": "/uploads/HOME PAGE-1.png"
+            },
+            {
+                "image": "/uploads/ABOUT PAGE.png"
+            },
+            {
+                "image": "/uploads/WORKS-MAIN PAGE.png"
+            },
+            {
+                "image": "/uploads/Press Page.png"
+            },
+            {
+                "image": "/uploads/CONTACT PAGE.png"
+            },
+            {
+                "image": "/uploads/WORKS-SUB PAGE VIDEOGRAPHY.png"
+            },
+            {
+                "image": "/uploads/WORKS-SUB PAGE PHOTOGRAPHY.png"
+            },
+            {
+                "image": "/uploads/WORKS-SUB PAGE ADVERTISING DESIGN.png"
+            }
+        ],
+        "reflection": "This project taught me that design is not only about how a page looks, but also about whether it can actually be built. Learning to read code and use AI to understand my mistakes made me a designer who thinks about how an idea becomes real.",
+        "featured": true,
+        "published": true
+    },
+    {
+        "id": "MY-SELF",
+        "title": "Applied Photography",
+        "disciplines": [
+            "photo-video"
+        ],
+        "year": "042026",
+        "course": "Applied Photography",
+        "role": "Photographer and model",
+        "tools": "Adobe Photoshop, camera",
+        "cover": "/uploads/LEEWAIXIN_DML19_08.jpg",
+        "summary": "This course centers on creative freedom, allowing us to independently choose and shoot themes that resonate with us.",
+        "challenge": "I chose \"Another Me\" as my theme to explore a darker, more hidden facet of the self, using chiaroscuro lighting and shadow to convey an underlying sense of weight to the viewer.",
+        "process": [
+            {
+                "image": "/uploads/LEEWAIXIN_DML19_01.jpg"
+            },
+            {
+                "image": "/uploads/LEEWAIXIN_DML19_02.jpg"
+            },
+            {
+                "image": "/uploads/LEEWAIXIN_DML19_03.jpg"
+            },
+            {
+                "image": "/uploads/LEEWAIXIN_DML19_04.jpg"
+            },
+            {
+                "image": "/uploads/LEEWAIXIN_DML19_05.jpg"
+            },
+            {
+                "image": "/uploads/LEEWAIXIN_DML19_07.jpg"
+            },
+            {
+                "image": "/uploads/LEEWAIXIN_DML19_09.jpg"
+            },
+            {
+                "image": "/uploads/LEEWAIXIN_DML19_10.jpg"
+            }
+        ],
+        "reflection": "In this project, I still leaned into familiar territory—mostly because I didn't quite dare step outside my comfort zone.",
+        "featured": true,
+        "published": true
+    },
+    {
+        "id": "MOTION-GRAPHIC",
+        "title": "Motion Graphic",
+        "disciplines": [
+            "graphic",
+            "motion",
+            "photo-video"
+        ],
+        "year": "042026",
+        "course": "Digital Typography",
+        "role": "Motion graphics, video editing",
+        "tools": "Adobe After Effects",
+        "cover": "/uploads/Screenshot 2026-12-21 170119.png",
+        "summary": "The focus is on using geometric motion graphics to guide viewer attention and make key information stand out from the frame.",
+        "challenge": "This assignment is divided into three parts: creating an animated video intro, producing a beat-synced kinetic typography lyric video, and crafting a short animation using basic geometric shapes.",
+        "video_file": "/uploads/ASS 1_1.mp4",
+        "link": "https://www.behance.net/gallery/257441271/Digital-Typography-Motion-Graphic",
+        "reflection": "Since I already had prior experience creating similar motion graphics, this assignment was more about exploring how to execute different creative themes.",
+        "featured": true,
+        "published": true
+    },
+    {
+        "id": "Contrast Concept Icon Design",
+        "title": "Contrast Concept Icon Design",
+        "disciplines": [
+            "graphic",
+            "illustration"
+        ],
+        "year": "042026",
+        "course": "Contrast Concept Icon Design",
+        "role": "Design",
+        "tools": "Adobe Illustrator",
+        "cover": "/uploads/Whole.png",
+        "summary": "Creating instantly recognizable visual symbols using minimalist black-and-white contrast and clean geometric lines.",
+        "challenge": "The core requirement of this assignment is to select a set of concept words and design a pair of corresponding icons for each word and its antonym.",
+        "process": [
+            {
+                "image": "/uploads/Balance.png",
+                "caption": "BALANCE"
+            },
+            {
+                "image": "/uploads/Tilt.png",
+                "caption": "TILT"
+            },
+            {
+                "image": "/uploads/Broken.png",
+                "caption": "BROKEN"
+            },
+            {
+                "image": "/uploads/Whole-1.png",
+                "caption": "WHOLE"
+            },
+            {
+                "image": "/uploads/很重-1.png",
+                "caption": "HEAVY"
+            },
+            {
+                "image": "/uploads/很轻.png",
+                "caption": "Light"
+            },
+            {
+                "image": "/uploads/自信.png",
+                "caption": "Confidence"
+            },
+            {
+                "image": "/uploads/自卑.png",
+                "caption": "Insecurity"
+            }
+        ],
+        "reflection": "This assignment taught me how to move beyond conventional icon design and craft more distinctive, eye-catching visual solutions.",
+        "featured": true,
+        "published": true
+    },
+    {
+        "id": "TYPOGRAPHY-DESIGN",
+        "title": "Typography Design",
+        "disciplines": [
+            "graphic",
+            "illustration"
+        ],
+        "year": "042026",
+        "course": "Basic Typography",
+        "role": "Design",
+        "tools": "Adobe Illustrator",
+        "cover": "/uploads/ASS2_FINAL DESIGN_画板 1.png",
+        "summary": "An A–Z typeface design inspired by ancient Chinese cities.",
+        "challenge": "I primarily used simplified lines and color blocks to capture the structural aesthetics of traditional Chinese architecture, making the ancient Chinese city theme instantly recognizable.\n\nThe biggest challenge I faced in this assignment was the abundance of similar themes and styles already out there, which made it difficult to break away from clichés and develop a truly distinctive concept.",
+        "process": [
+            {
+                "image": "/uploads/ASS2_FINAL DESIGN_SKETCH、.png",
+                "caption": "SKETCHES"
+            },
+            {
+                "image": "/uploads/ASS2_FINAL DESIGN_画板 1-1.png",
+                "caption": "FINAL OUTCOME"
+            }
+        ],
+        "reflection": "Through this assignment, I learned how to conceptualize and develop an original, innovative design theme.",
+        "featured": true,
+        "published": true
+    }
 ]
