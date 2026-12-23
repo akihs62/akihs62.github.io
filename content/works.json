@@ -225,10 +225,15 @@
         "course": "Image Manipulation",
         "role": "Concept, design",
         "tools": "Adobe Photoshop",
-        "cover": "/uploads/image-manipulation-intp.jpg",
+        "cover": "/uploads/image-manipulation-intp-cover.jpg",
         "summary": "A poster about the INTP personality type: a figure falling endlessly through a starry universe.",
         "challenge": "I started from the common stereotype of INTPs as people lost in their own thoughts, and turned it into one image of someone falling while exploring a vast universe.",
-        "process": [],
+        "process": [
+            {
+                "image": "/uploads/image-manipulation-intp.jpg",
+                "caption": "Full poster"
+            }
+        ],
         "reflection": "Working from a stereotype taught me how to turn an abstract idea into one clear visual metaphor.",
         "featured": false,
         "published": true
@@ -333,24 +338,23 @@
         "course": "Applied Photography",
         "role": "Camera angles and shot positioning, retouching and colour grading (group project)",
         "tools": "Camera, studio lighting, Adobe Photoshop",
-        "cover": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/63abc8258511135.6af92d17901a3.png",
+        "cover": "/uploads/product-01.jpg",
         "summary": "Four product shots, each with its own set, props and light to match the object.",
         "challenge": "From plum wine in drifting smoke to a glass of water lit clean and bright, every product needed a different set. I worked out the angle and position of each shot, then retouched and colour graded the final images.",
         "process": [
             {
-                "image": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/63abc8258511135.6af92d17901a3.png"
+                "image": "/uploads/product-01.jpg"
             },
             {
-                "image": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/229019258511135.6af92d179069d.png"
+                "image": "/uploads/product-02.jpg"
             },
             {
-                "image": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/750df2258511135.6af92d1790fab.png"
+                "image": "/uploads/product-03.jpg"
             },
             {
-                "image": "https://mir-s3-cdn-cf.behance.net/project_modules/1400/cf46f0258511135.6af92d1790b2f.png"
+                "image": "/uploads/product-04.jpg"
             }
         ],
-        "link": "https://www.behance.net/gallery/258511135/Photograph",
         "reflection": "I learned to style a scene around the product, not just light it.",
         "featured": false,
         "published": true
