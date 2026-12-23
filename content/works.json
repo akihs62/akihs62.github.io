@@ -197,17 +197,17 @@
         "course": "Image Manipulation",
         "role": "Concept, photo manipulation",
         "tools": "Adobe Photoshop",
-        "cover": "/uploads/image-manipulation-dream.jpg",
+        "cover": "/uploads/image-manipulation-dream-cover.jpg",
         "summary": "A dreamlike photo manipulation where castles float above the clouds and a lone figure looks up at an oversized moon.",
         "challenge": "The brief was to build a fairy-tale world out of separate photos. I sketched three layouts first, then combined mountains, clouds, castles, hot-air balloons and a moon into one scene, matching light and colour so it reads as a single picture.",
         "process": [
             {
-                "image": "/uploads/image-manipulation-dream-sketches.jpg",
-                "caption": "Sketches"
+                "image": "/uploads/image-manipulation-dream.jpg",
+                "caption": "Final artwork"
             },
             {
-                "image": "/uploads/image-manipulation-dream-board.jpg",
-                "caption": "Final artwork"
+                "image": "/uploads/image-manipulation-dream-sketches.jpg",
+                "caption": "Sketches"
             }
         ],
         "reflection": "This was my first full photo manipulation. I learned that blending, lighting and colour matching decide whether separate photos feel like one world.",
