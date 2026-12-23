@@ -594,3 +594,6 @@ body[data-page="home"] #about .ridges.pines .ridge-front { background-color: var
 /* The cursor sits over light and dark sections, so it gets a thin cream halo */
 .cursor-ring { box-shadow: 0 0 0 1.5px rgb(255 247 238 / .7); }
 .cursor-dot { box-shadow: 0 0 0 1.5px rgb(255 247 238 / .8); }
+
+/* Hills overlap the section below by 2px so no hairline seam shows between them */
+body[data-page="home"] .ridges { bottom: calc(100% - 2px); }
