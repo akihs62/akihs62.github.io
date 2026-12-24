@@ -276,10 +276,15 @@
         "course": "Digital Illustration",
         "role": "Illustration",
         "tools": "Adobe Photoshop",
-        "cover": "https://mir-s3-cdn-cf.behance.net/project_modules/hd/ff2fed259584933.6b16a33456525.png",
+        "cover": "/uploads/protect-the-tiger-cover.jpg",
         "summary": "A digital illustration that raises awareness of tigers being captured and transported.",
         "challenge": "It is inspired by real scenes of tigers loaded onto trucks. Red stands for the danger and harm, and the \"X\" signs say that this must stop. The tiger is shown from behind to express loneliness and helplessness, with a spotlight keeping the focus on it.",
-        "process": [],
+        "process": [
+            {
+                "image": "/uploads/protect-the-tiger.jpg",
+                "caption": "Full illustration"
+            }
+        ],
         "link": "https://www.behance.net/gallery/259584933/DIGITAL-ILLUSTRATE",
         "reflection": "Working mainly with line work and a single spotlight showed me how composition alone can carry a serious mood.",
         "featured": false,
@@ -369,7 +374,7 @@
         "course": "Multimedia Video and Audio",
         "role": "Scriptwriting, storyboarding, video editing, colour grading (group project)",
         "tools": "Adobe Premiere Pro",
-        "cover": "https://mir-s3-cdn-cf.behance.net/projects/max_808/e2afad257440259.Y3JvcCwxMTI1LDg4MCwzNzAsMA.png",
+        "cover": "/uploads/multimedia-final-film-cover.jpg",
         "summary": "A group short film that I worked on from pre-production through post-production.",
         "challenge": "As a group we took the film from script to final cut. I wrote the script and drew the storyboard, then edited and colour graded the footage.",
         "process": [],
