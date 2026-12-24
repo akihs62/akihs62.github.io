@@ -1,433 +1,432 @@
 [
-    {
-        "id": "WEB-DESIGN",
-        "title": "Fundamentals of Web Page",
-        "disciplines": [
-            "ui-web",
-            "graphic"
-        ],
-        "year": "042026",
-        "course": "Fundamentals of Web Page",
-        "role": "UI/UX design, website development",
-        "tools": "Figma, Phoenix Code, ChatGPT, Claude, Gemini",
-        "cover": "/uploads/HOME PAGE.png",
-        "summary": "A photography studio website with five main pages and three sub-pages, built to learn how a design becomes working HTML and CSS.",
-        "challenge": "Turn a static page design into a real, working website, while keeping it easy for visitors to find their way around.This project showed me how a design gets built in HTML and CSS. It also taught me to design for the person using the site: clear buttons, consistent layouts and simple navigation.",
-        "process": [
-            {
-                "image": "/uploads/HOME PAGE-1.png"
-            },
-            {
-                "image": "/uploads/ABOUT PAGE.png"
-            },
-            {
-                "image": "/uploads/WORKS-MAIN PAGE.png"
-            },
-            {
-                "image": "/uploads/Press Page.png"
-            },
-            {
-                "image": "/uploads/CONTACT PAGE.png"
-            },
-            {
-                "image": "/uploads/WORKS-SUB PAGE VIDEOGRAPHY.png"
-            },
-            {
-                "image": "/uploads/WORKS-SUB PAGE PHOTOGRAPHY.png"
-            },
-            {
-                "image": "/uploads/WORKS-SUB PAGE ADVERTISING DESIGN.png"
-            }
-        ],
-        "reflection": "This project taught me that design is not only about how a page looks, but also about whether it can actually be built. Learning to read code and use AI to understand my mistakes made me a designer who thinks about how an idea becomes real.",
-        "featured": true,
-        "published": true
-    },
-    {
-        "id": "MY-SELF",
-        "title": "Applied Photography",
-        "disciplines": [
-            "photo-video"
-        ],
-        "year": "042026",
-        "course": "Applied Photography",
-        "role": "Photographer and model",
-        "tools": "Adobe Photoshop, camera",
-        "cover": "/uploads/LEEWAIXIN_DML19_08.jpg",
-        "summary": "This course centers on creative freedom, allowing us to independently choose and shoot themes that resonate with us.",
-        "challenge": "I chose \"Another Me\" as my theme to explore a darker, more hidden facet of the self, using chiaroscuro lighting and shadow to convey an underlying sense of weight to the viewer.",
-        "process": [
-            {
-                "image": "/uploads/LEEWAIXIN_DML19_01.jpg"
-            },
-            {
-                "image": "/uploads/LEEWAIXIN_DML19_02.jpg"
-            },
-            {
-                "image": "/uploads/LEEWAIXIN_DML19_03.jpg"
-            },
-            {
-                "image": "/uploads/LEEWAIXIN_DML19_04.jpg"
-            },
-            {
-                "image": "/uploads/LEEWAIXIN_DML19_05.jpg"
-            },
-            {
-                "image": "/uploads/LEEWAIXIN_DML19_07.jpg"
-            },
-            {
-                "image": "/uploads/LEEWAIXIN_DML19_09.jpg"
-            },
-            {
-                "image": "/uploads/LEEWAIXIN_DML19_10.jpg"
-            }
-        ],
-        "reflection": "In this project, I still leaned into familiar territory—mostly because I didn't quite dare step outside my comfort zone.",
-        "featured": true,
-        "published": true
-    },
-    {
-        "id": "MOTION-GRAPHIC",
-        "title": "Motion Graphic",
-        "disciplines": [
-            "graphic",
-            "motion",
-            "photo-video"
-        ],
-        "year": "042026",
-        "course": "Digital Typography",
-        "role": "Motion graphics, video editing",
-        "tools": "Adobe After Effects",
-        "cover": "/uploads/Screenshot 2026-12-21 170119.png",
-        "summary": "The focus is on using geometric motion graphics to guide viewer attention and make key information stand out from the frame.",
-        "challenge": "This assignment is divided into three parts: creating an animated video intro, producing a beat-synced kinetic typography lyric video, and crafting a short animation using basic geometric shapes.",
-        "video_file": "/uploads/ASS 1_1.mp4",
-        "link": "https://www.behance.net/gallery/257441271/Digital-Typography-Motion-Graphic",
-        "reflection": "Since I already had prior experience creating similar motion graphics, this assignment was more about exploring how to execute different creative themes.",
-        "featured": true,
-        "published": true
-    },
-    {
-        "id": "Contrast Concept Icon Design",
-        "title": "Contrast Concept Icon Design",
-        "disciplines": [
-            "graphic",
-            "illustration"
-        ],
-        "year": "042026",
-        "course": "Contrast Concept Icon Design",
-        "role": "Design",
-        "tools": "Adobe Illustrator",
-        "cover": "/uploads/Whole.png",
-        "summary": "Creating instantly recognizable visual symbols using minimalist black-and-white contrast and clean geometric lines.",
-        "challenge": "The core requirement of this assignment is to select a set of concept words and design a pair of corresponding icons for each word and its antonym.",
-        "process": [
-            {
-                "image": "/uploads/Balance.png",
-                "caption": "BALANCE"
-            },
-            {
-                "image": "/uploads/Tilt.png",
-                "caption": "TILT"
-            },
-            {
-                "image": "/uploads/Broken.png",
-                "caption": "BROKEN"
-            },
-            {
-                "image": "/uploads/Whole-1.png",
-                "caption": "WHOLE"
-            },
-            {
-                "image": "/uploads/很重-1.png",
-                "caption": "HEAVY"
-            },
-            {
-                "image": "/uploads/很轻.png",
-                "caption": "Light"
-            },
-            {
-                "image": "/uploads/自信.png",
-                "caption": "Confidence"
-            },
-            {
-                "image": "/uploads/自卑.png",
-                "caption": "Insecurity"
-            }
-        ],
-        "reflection": "This assignment taught me how to move beyond conventional icon design and craft more distinctive, eye-catching visual solutions.",
-        "featured": true,
-        "published": true
-    },
-    {
-        "id": "TYPOGRAPHY-DESIGN",
-        "title": "Typography Design",
-        "disciplines": [
-            "graphic",
-            "illustration"
-        ],
-        "year": "042026",
-        "course": "Basic Typography",
-        "role": "Design",
-        "tools": "Adobe Illustrator",
-        "cover": "/uploads/ASS2_FINAL DESIGN_画板 1.png",
-        "summary": "An A–Z typeface design inspired by ancient Chinese cities.",
-        "challenge": "I primarily used simplified lines and color blocks to capture the structural aesthetics of traditional Chinese architecture, making the ancient Chinese city theme instantly recognizable.\n\nThe biggest challenge I faced in this assignment was the abundance of similar themes and styles already out there, which made it difficult to break away from clichés and develop a truly distinctive concept.",
-        "process": [
-            {
-                "image": "/uploads/ASS2_FINAL DESIGN_SKETCH、.png",
-                "caption": "SKETCHES"
-            },
-            {
-                "image": "/uploads/ASS2_FINAL DESIGN_画板 1-1.png",
-                "caption": "FINAL OUTCOME"
-            }
-        ],
-        "reflection": "Through this assignment, I learned how to conceptualize and develop an original, innovative design theme.",
-        "featured": true,
-        "published": true
-    },
-    {
-        "id": "follow-the-stars",
-        "title": "Follow the Stars",
-        "disciplines": [
-            "graphic"
-        ],
-        "year": "082025",
-        "course": "Image Manipulation",
-        "role": "Concept, photo manipulation",
-        "tools": "Adobe Photoshop",
-        "cover": "/uploads/image-manipulation-dream-cover.jpg",
-        "summary": "A dreamlike photo manipulation where castles float above the clouds and a lone figure looks up at an oversized moon.",
-        "challenge": "The brief was to build a fairy-tale world out of separate photos. I sketched three layouts first, then combined mountains, clouds, castles, hot-air balloons and a moon into one scene, matching light and colour so it reads as a single picture.",
-        "process": [
-            {
-                "image": "/uploads/image-manipulation-dream.jpg",
-                "caption": "Final artwork"
-            },
-            {
-                "image": "/uploads/image-manipulation-dream-sketches.jpg",
-                "caption": "Sketches"
-            }
-        ],
-        "reflection": "This was my first full photo manipulation. I learned that blending, lighting and colour matching decide whether separate photos feel like one world.",
-        "featured": false,
-        "published": true
-    },
-    {
-        "id": "falling-into-the-universe",
-        "title": "Falling Into the Universe",
-        "disciplines": [
-            "graphic",
-            "illustration"
-        ],
-        "year": "092025",
-        "course": "Image Manipulation",
-        "role": "Concept, design",
-        "tools": "Adobe Photoshop",
-        "cover": "/uploads/image-manipulation-intp-cover.jpg",
-        "summary": "A poster about the INTP personality type: a figure falling endlessly through a starry universe.",
-        "challenge": "I started from the common stereotype of INTPs as people lost in their own thoughts, and turned it into one image of someone falling while exploring a vast universe.",
-        "process": [
-            {
-                "image": "/uploads/image-manipulation-intp.jpg",
-                "caption": "Full poster"
-            }
-        ],
-        "reflection": "Working from a stereotype taught me how to turn an abstract idea into one clear visual metaphor.",
-        "featured": false,
-        "published": true
-    },
-    {
-        "id": "year-of-the-horse-red-packet",
-        "title": "Year of the Horse Red Packet",
-        "disciplines": [
-            "graphic",
-            "illustration"
-        ],
-        "year": "092025",
-        "course": "Image Manipulation",
-        "role": "Design",
-        "tools": "Adobe Illustrator, Adobe Photoshop",
-        "cover": "/uploads/cny-envelope-mockup.jpg",
-        "summary": "A Chinese New Year red packet for the 2026 Year of the Horse, in festive red and gold.",
-        "challenge": "The front shows a horse illustration with a bold \"26\" to mark the year, and the back carries a calligraphy-style 馬 inside circular motifs for reunion. Red brings happiness and prosperity, while gold highlights wealth and makes the design stand out.",
-        "process": [
-            {
-                "image": "/uploads/cny-envelope-mockup.jpg",
-                "caption": "Mockup"
-            },
-            {
-                "image": "/uploads/cny-envelope-dieline.jpg",
-                "caption": "Print layout"
-            }
-        ],
-        "reflection": "Designing for print taught me to plan the front, the back and the dieline as one object, not just a flat graphic.",
-        "featured": false,
-        "published": true
-    },
-    {
-        "id": "protect-the-tiger",
-        "title": "Protect the Tiger",
-        "disciplines": [
-            "illustration"
-        ],
-        "year": "122025",
-        "course": "Digital Illustration",
-        "role": "Illustration",
-        "tools": "Adobe Photoshop",
-        "cover": "/uploads/protect-the-tiger-cover.jpg",
-        "summary": "A digital illustration that raises awareness of tigers being captured and transported.",
-        "challenge": "It is inspired by real scenes of tigers loaded onto trucks. Red stands for the danger and harm, and the \"X\" signs say that this must stop. The tiger is shown from behind to express loneliness and helplessness, with a spotlight keeping the focus on it.",
-        "process": [
-            {
-                "image": "/uploads/protect-the-tiger.jpg",
-                "caption": "Full illustration"
-            }
-        ],
-        "link": "https://www.behance.net/gallery/259584933/DIGITAL-ILLUSTRATE",
-        "reflection": "Working mainly with line work and a single spotlight showed me how composition alone can carry a serious mood.",
-        "featured": false,
-        "published": true
-    },
-    {
-        "id": "studio-portraits",
-        "title": "Studio Portraits",
-        "disciplines": [
-            "photo-video"
-        ],
-        "year": "042026",
-        "course": "Applied Photography",
-        "role": "Camera angles and shot positioning, retouching and colour grading (group project)",
-        "tools": "Camera, studio lighting, Adobe Photoshop",
-        "cover": "/uploads/portrait-01.jpg",
-        "summary": "A studio portrait series shot with different lighting setups, from dramatic low-key light to soft, bright high-key.",
-        "challenge": "Each look needed its own lighting setup. As a group we planned the poses and props for every set, and I focused on the camera angles, framing and the final retouch so the series feels consistent.",
-        "process": [
-            {
-                "image": "/uploads/portrait-01.jpg"
-            },
-            {
-                "image": "/uploads/portrait-02.jpg"
-            },
-            {
-                "image": "/uploads/portrait-03.jpg"
-            },
-            {
-                "image": "/uploads/portrait-04.jpg"
-            },
-            {
-                "image": "/uploads/portrait-05.jpg"
-            },
-            {
-                "image": "/uploads/portrait-06.jpg"
-            },
-            {
-                "image": "/uploads/portrait-07.jpg"
-            },
-            {
-                "image": "/uploads/portrait-08.jpg"
-            }
-        ],
-        "reflection": "This shoot showed me how much a small change in light changes the mood, and why planning shots before the session saves time on set.",
-        "featured": false,
-        "published": true
-    },
-    {
-        "id": "product-photography",
-        "title": "Product Photography",
-        "disciplines": [
-            "photo-video"
-        ],
-        "year": "042026",
-        "course": "Applied Photography",
-        "role": "Camera angles and shot positioning, retouching and colour grading (group project)",
-        "tools": "Camera, studio lighting, Adobe Photoshop",
-        "cover": "/uploads/product-01.jpg",
-        "summary": "Four product shots, each with its own set, props and light to match the object.",
-        "challenge": "From plum wine in drifting smoke to a glass of water lit clean and bright, every product needed a different set. I worked out the angle and position of each shot, then retouched and colour graded the final images.",
-        "process": [
-            {
-                "image": "/uploads/product-01.jpg"
-            },
-            {
-                "image": "/uploads/product-02.jpg"
-            },
-            {
-                "image": "/uploads/product-03.jpg"
-            },
-            {
-                "image": "/uploads/product-04.jpg"
-            }
-        ],
-        "reflection": "I learned to style a scene around the product, not just light it.",
-        "featured": false,
-        "published": true
-    },
-    {
-        "id": "multimedia-final-film",
-        "title": "Multimedia Video and Audio Final Project",
-        "disciplines": [
-            "photo-video"
-        ],
-        "year": "092026",
-        "course": "Multimedia Video and Audio",
-        "role": "Scriptwriting, storyboarding, video editing, colour grading (group project)",
-        "tools": "Adobe Premiere Pro",
-        "cover": "/uploads/multimedia-final-film-cover.jpg",
-        "summary": "A group short film that I worked on from pre-production through post-production.",
-        "challenge": "As a group we took the film from script to final cut. I wrote the script and drew the storyboard, then edited and colour graded the footage.",
-        "process": [],
-        "link": "https://www.behance.net/gallery/257440259/Final-Project-Multimedia-Video-and-Audio",
-        "reflection": "Working on both the writing and the edit showed me how choices in the script shape what is possible in post-production.",
-        "featured": false,
-        "published": true
-    },
-    {
-        "id": "mysejahtera-redesign",
-        "title": "MySejahtera App Redesign",
-        "disciplines": [
-            "ui-web"
-        ],
-        "year": "092026",
-        "course": "Interface Design",
-        "role": "UI/UX design",
-        "tools": "Figma",
-        "cover": "/uploads/mysejahtera-cover.jpg",
-        "summary": "A redesign of Malaysia's MySejahtera health app, aiming for a simpler and more intuitive experience.",
-        "challenge": "As more features were added to the app, important functions became hard to find and the interface felt crowded. I worked through user research, a concept board, a style guide and interface design principles to give the app clearer navigation and better visual hierarchy.",
-        "process": [
-            {
-                "image": "/uploads/mysejahtera-01.jpg"
-            },
-            {
-                "image": "/uploads/mysejahtera-02.jpg"
-            },
-            {
-                "image": "/uploads/mysejahtera-03.jpg"
-            },
-            {
-                "image": "/uploads/mysejahtera-04.jpg"
-            },
-            {
-                "image": "/uploads/mysejahtera-05.jpg"
-            },
-            {
-                "image": "/uploads/mysejahtera-06.jpg"
-            },
-            {
-                "image": "/uploads/mysejahtera-07.jpg"
-            },
-            {
-                "image": "/uploads/mysejahtera-08.jpg"
-            },
-            {
-                "image": "/uploads/mysejahtera-09.jpg"
-            }
-        ],
-        "link": "https://www.behance.net/gallery/255890517/InterfaceDesign_FinalAss_ChatGPT",
-        "reflection": "This project showed me that a redesign starts from the user's problems, not from making screens look new.",
-        "featured": false,
-        "published": true
-    }
+  {
+    "id": "WEB-DESIGN",
+    "title": "Fundamentals of Web Page",
+    "disciplines": [
+      "ui-web",
+      "graphic"
+    ],
+    "year": "042026",
+    "course": "Fundamentals of Web Page",
+    "role": "UI/UX design, website development",
+    "tools": "Figma, Phoenix Code, ChatGPT, Claude, Gemini",
+    "cover": "/uploads/HOME PAGE.png",
+    "summary": "A photography studio website with five main pages and three sub-pages, built to learn how a design becomes working HTML and CSS.",
+    "challenge": "Turn a static page design into a real, working website, while keeping it easy for visitors to find their way around.This project showed me how a design gets built in HTML and CSS. It also taught me to design for the person using the site: clear buttons, consistent layouts and simple navigation.",
+    "process": [
+      {
+        "image": "/uploads/HOME PAGE-1.png"
+      },
+      {
+        "image": "/uploads/ABOUT PAGE.png"
+      },
+      {
+        "image": "/uploads/WORKS-MAIN PAGE.png"
+      },
+      {
+        "image": "/uploads/Press Page.png"
+      },
+      {
+        "image": "/uploads/CONTACT PAGE.png"
+      },
+      {
+        "image": "/uploads/WORKS-SUB PAGE VIDEOGRAPHY.png"
+      },
+      {
+        "image": "/uploads/WORKS-SUB PAGE PHOTOGRAPHY.png"
+      },
+      {
+        "image": "/uploads/WORKS-SUB PAGE ADVERTISING DESIGN.png"
+      }
+    ],
+    "reflection": "This project taught me that design is not only about how a page looks, but also about whether it can actually be built. Learning to read code and use AI to understand my mistakes made me a designer who thinks about how an idea becomes real.",
+    "featured": true,
+    "published": true
+  },
+  {
+    "id": "MY-SELF",
+    "title": "Applied Photography",
+    "disciplines": [
+      "photo-video"
+    ],
+    "year": "042026",
+    "course": "Applied Photography",
+    "role": "Photographer and model",
+    "tools": "Adobe Photoshop, camera",
+    "cover": "/uploads/LEEWAIXIN_DML19_08.jpg",
+    "summary": "This course centers on creative freedom, allowing us to independently choose and shoot themes that resonate with us.",
+    "challenge": "I chose \"Another Me\" as my theme to explore a darker, more hidden facet of the self, using chiaroscuro lighting and shadow to convey an underlying sense of weight to the viewer.",
+    "process": [
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_01.jpg"
+      },
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_02.jpg"
+      },
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_03.jpg"
+      },
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_04.jpg"
+      },
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_05.jpg"
+      },
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_07.jpg"
+      },
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_09.jpg"
+      },
+      {
+        "image": "/uploads/LEEWAIXIN_DML19_10.jpg"
+      }
+    ],
+    "reflection": "In this project, I still leaned into familiar territory—mostly because I didn't quite dare step outside my comfort zone.",
+    "featured": true,
+    "published": true
+  },
+  {
+    "id": "MOTION-GRAPHIC",
+    "title": "Motion Graphic",
+    "disciplines": [
+      "graphic",
+      "motion",
+      "photo-video"
+    ],
+    "year": "042026",
+    "course": "Digital Typography",
+    "role": "Motion graphics, video editing",
+    "tools": "Adobe After Effects",
+    "cover": "/uploads/Screenshot 2026-12-21 170119.png",
+    "summary": "The focus is on using geometric motion graphics to guide viewer attention and make key information stand out from the frame.",
+    "challenge": "This assignment is divided into three parts: creating an animated video intro, producing a beat-synced kinetic typography lyric video, and crafting a short animation using basic geometric shapes.",
+    "video_file": "/uploads/ASS 1_1.mp4",
+    "link": "https://www.behance.net/gallery/257441271/Digital-Typography-Motion-Graphic",
+    "reflection": "Since I already had prior experience creating similar motion graphics, this assignment was more about exploring how to execute different creative themes.",
+    "featured": true,
+    "published": true
+  },
+  {
+    "id": "Contrast Concept Icon Design",
+    "title": "Contrast Concept Icon Design",
+    "disciplines": [
+      "graphic",
+      "illustration"
+    ],
+    "year": "042026",
+    "course": "Contrast Concept Icon Design",
+    "role": "Design",
+    "tools": "Adobe Illustrator",
+    "cover": "/uploads/Whole.png",
+    "summary": "Creating instantly recognizable visual symbols using minimalist black-and-white contrast and clean geometric lines.",
+    "challenge": "The core requirement of this assignment is to select a set of concept words and design a pair of corresponding icons for each word and its antonym.",
+    "process": [
+      {
+        "image": "/uploads/Balance.png",
+        "caption": "BALANCE"
+      },
+      {
+        "image": "/uploads/Tilt.png",
+        "caption": "TILT"
+      },
+      {
+        "image": "/uploads/Broken.png",
+        "caption": "BROKEN"
+      },
+      {
+        "image": "/uploads/Whole-1.png",
+        "caption": "WHOLE"
+      },
+      {
+        "image": "/uploads/很重-1.png",
+        "caption": "HEAVY"
+      },
+      {
+        "image": "/uploads/很轻.png",
+        "caption": "Light"
+      },
+      {
+        "image": "/uploads/自信.png",
+        "caption": "Confidence"
+      },
+      {
+        "image": "/uploads/自卑.png",
+        "caption": "Insecurity"
+      }
+    ],
+    "reflection": "This assignment taught me how to move beyond conventional icon design and craft more distinctive, eye-catching visual solutions.",
+    "featured": true,
+    "published": true
+  },
+  {
+    "id": "TYPOGRAPHY-DESIGN",
+    "title": "Typography Design",
+    "disciplines": [
+      "graphic",
+      "illustration"
+    ],
+    "year": "042026",
+    "course": "Basic Typography",
+    "role": "Design",
+    "tools": "Adobe Illustrator",
+    "cover": "/uploads/ASS2_FINAL DESIGN_画板 1.png",
+    "summary": "An A–Z typeface design inspired by ancient Chinese cities.",
+    "challenge": "I primarily used simplified lines and color blocks to capture the structural aesthetics of traditional Chinese architecture, making the ancient Chinese city theme instantly recognizable.\n\nThe biggest challenge I faced in this assignment was the abundance of similar themes and styles already out there, which made it difficult to break away from clichés and develop a truly distinctive concept.",
+    "process": [
+      {
+        "image": "/uploads/ASS2_FINAL DESIGN_SKETCH、.png",
+        "caption": "SKETCHES"
+      },
+      {
+        "image": "/uploads/ASS2_FINAL DESIGN_画板 1-1.png",
+        "caption": "FINAL OUTCOME"
+      }
+    ],
+    "reflection": "Through this assignment, I learned how to conceptualize and develop an original, innovative design theme.",
+    "featured": true,
+    "published": true
+  },
+  {
+    "id": "follow-the-stars",
+    "title": "Follow the Stars",
+    "disciplines": [
+      "graphic"
+    ],
+    "year": "082025",
+    "course": "Image Manipulation",
+    "role": "Concept, photo manipulation",
+    "tools": "Adobe Photoshop",
+    "cover": "/uploads/image-manipulation-dream-cover.jpg",
+    "summary": "A dreamlike photo manipulation where castles float above the clouds and a lone figure looks up at an oversized moon.",
+    "challenge": "The brief was to build a fairy-tale world out of separate photos. I sketched three layouts first, then combined mountains, clouds, castles, hot-air balloons and a moon into one scene, matching light and colour so it reads as a single picture.",
+    "process": [
+      {
+        "image": "/uploads/image-manipulation-dream.jpg",
+        "caption": "Final artwork"
+      },
+      {
+        "image": "/uploads/image-manipulation-dream-sketches.jpg",
+        "caption": "Sketches"
+      }
+    ],
+    "reflection": "This was my first full photo manipulation. I learned that blending, lighting and colour matching decide whether separate photos feel like one world.",
+    "featured": false,
+    "published": true
+  },
+  {
+    "id": "falling-into-the-universe",
+    "title": "Falling Into the Universe",
+    "disciplines": [
+      "graphic",
+      "illustration"
+    ],
+    "year": "092025",
+    "course": "Image Manipulation",
+    "role": "Concept, design",
+    "tools": "Adobe Photoshop",
+    "cover": "/uploads/image-manipulation-intp-cover.jpg",
+    "summary": "A poster about the INTP personality type: a figure falling endlessly through a starry universe.",
+    "challenge": "I started from the common stereotype of INTPs as people lost in their own thoughts, and turned it into one image of someone falling while exploring a vast universe.",
+    "process": [
+      {
+        "image": "/uploads/image-manipulation-intp.jpg",
+        "caption": "Full poster"
+      }
+    ],
+    "reflection": "Working from a stereotype taught me how to turn an abstract idea into one clear visual metaphor.",
+    "featured": false,
+    "published": true
+  },
+  {
+    "id": "year-of-the-horse-red-packet",
+    "title": "Year of the Horse Red Packet",
+    "disciplines": [
+      "graphic",
+      "illustration"
+    ],
+    "year": "092025",
+    "course": "Image Manipulation",
+    "role": "Design",
+    "tools": "Adobe Illustrator, Adobe Photoshop",
+    "cover": "/uploads/cny-envelope-mockup.jpg",
+    "summary": "A Chinese New Year red packet for the 2026 Year of the Horse, in festive red and gold.",
+    "challenge": "The front shows a horse illustration with a bold \"26\" to mark the year, and the back carries a calligraphy-style 馬 inside circular motifs for reunion. Red brings happiness and prosperity, while gold highlights wealth and makes the design stand out.",
+    "process": [
+      {
+        "image": "/uploads/cny-envelope-mockup.jpg",
+        "caption": "Mockup"
+      },
+      {
+        "image": "/uploads/cny-envelope-dieline.jpg",
+        "caption": "Print layout"
+      }
+    ],
+    "reflection": "Designing for print taught me to plan the front, the back and the dieline as one object, not just a flat graphic.",
+    "featured": false,
+    "published": true
+  },
+  {
+    "id": "protect-the-tiger",
+    "title": "Protect the Tiger",
+    "disciplines": [
+      "illustration"
+    ],
+    "year": "122025",
+    "course": "Digital Illustration",
+    "role": "Illustration",
+    "tools": "Adobe Photoshop",
+    "cover": "/uploads/protect-the-tiger-cover.jpg",
+    "summary": "A digital illustration that raises awareness of tigers being captured and transported.",
+    "challenge": "It is inspired by real scenes of tigers loaded onto trucks. Red stands for the danger and harm, and the \"X\" signs say that this must stop. The tiger is shown from behind to express loneliness and helplessness, with a spotlight keeping the focus on it.",
+    "process": [
+      {
+        "image": "/uploads/protect-the-tiger.jpg",
+        "caption": "Full illustration"
+      }
+    ],
+    "link": "https://www.behance.net/gallery/259584933/DIGITAL-ILLUSTRATE",
+    "reflection": "Working mainly with line work and a single spotlight showed me how composition alone can carry a serious mood.",
+    "featured": false,
+    "published": true
+  },
+  {
+    "id": "studio-portraits",
+    "title": "Studio Portraits",
+    "disciplines": [
+      "photo-video"
+    ],
+    "year": "042026",
+    "course": "Applied Photography",
+    "role": "Camera angles and shot positioning, retouching and colour grading (group project)",
+    "tools": "Camera, studio lighting, Adobe Photoshop",
+    "cover": "/uploads/Brandon Chung Kar Hao_DML19_45DSR_2-1.png",
+    "summary": "A studio portrait series shot with different lighting setups, from dramatic low-key light to soft, bright high-key.",
+    "challenge": "Each look needed its own lighting setup. As a group we planned the poses and props for every set, and I focused on the camera angles, framing and the final retouch so the series feels consistent.",
+    "process": [
+      {
+        "image": "/uploads/portrait-01.jpg"
+      },
+      {
+        "image": "/uploads/portrait-02.jpg"
+      },
+      {
+        "image": "/uploads/portrait-03.jpg"
+      },
+      {
+        "image": "/uploads/portrait-04.jpg"
+      },
+      {
+        "image": "/uploads/portrait-05.jpg"
+      },
+      {
+        "image": "/uploads/portrait-06.jpg"
+      },
+      {
+        "image": "/uploads/portrait-07.jpg"
+      },
+      {
+        "image": "/uploads/portrait-08.jpg"
+      }
+    ],
+    "reflection": "This shoot showed me how much a small change in light changes the mood, and why planning shots before the session saves time on set.",
+    "featured": false,
+    "published": true
+  },
+  {
+    "id": "product-photography",
+    "title": "Product Photography",
+    "disciplines": [
+      "photo-video"
+    ],
+    "year": "042026",
+    "course": "Applied Photography",
+    "role": "Camera angles and shot positioning, retouching and colour grading (group project)",
+    "tools": "Camera, studio lighting, Adobe Photoshop",
+    "cover": "/uploads/product-01.jpg",
+    "summary": "Four product shots, each with its own set, props and light to match the object.",
+    "challenge": "From plum wine in drifting smoke to a glass of water lit clean and bright, every product needed a different set. I worked out the angle and position of each shot, then retouched and colour graded the final images.",
+    "process": [
+      {
+        "image": "/uploads/product-01.jpg"
+      },
+      {
+        "image": "/uploads/product-02.jpg"
+      },
+      {
+        "image": "/uploads/product-03.jpg"
+      },
+      {
+        "image": "/uploads/product-04.jpg"
+      }
+    ],
+    "reflection": "I learned to style a scene around the product, not just light it.",
+    "featured": false,
+    "published": true
+  },
+  {
+    "id": "multimedia-final-film",
+    "title": "Multimedia Video and Audio Final Project",
+    "disciplines": [
+      "photo-video"
+    ],
+    "year": "092026",
+    "course": "Multimedia Video and Audio",
+    "role": "Scriptwriting, storyboarding, video editing, colour grading (group project)",
+    "tools": "Adobe Premiere Pro",
+    "cover": "/uploads/multimedia-final-film-cover.jpg",
+    "summary": "A group short film that I worked on from pre-production through post-production.",
+    "challenge": "As a group we took the film from script to final cut. I wrote the script and drew the storyboard, then edited and colour graded the footage.",
+    "link": "https://www.behance.net/gallery/257440259/Final-Project-Multimedia-Video-and-Audio",
+    "reflection": "Working on both the writing and the edit showed me how choices in the script shape what is possible in post-production.",
+    "featured": false,
+    "published": true
+  },
+  {
+    "id": "mysejahtera-redesign",
+    "title": "MySejahtera App Redesign",
+    "disciplines": [
+      "ui-web"
+    ],
+    "year": "092026",
+    "course": "Interface Design",
+    "role": "UI/UX design",
+    "tools": "Figma",
+    "cover": "/uploads/mysejahtera-cover.jpg",
+    "summary": "A redesign of Malaysia's MySejahtera health app, aiming for a simpler and more intuitive experience.",
+    "challenge": "As more features were added to the app, important functions became hard to find and the interface felt crowded. I worked through user research, a concept board, a style guide and interface design principles to give the app clearer navigation and better visual hierarchy.",
+    "process": [
+      {
+        "image": "/uploads/mysejahtera-01.jpg"
+      },
+      {
+        "image": "/uploads/mysejahtera-02.jpg"
+      },
+      {
+        "image": "/uploads/mysejahtera-03.jpg"
+      },
+      {
+        "image": "/uploads/mysejahtera-04.jpg"
+      },
+      {
+        "image": "/uploads/mysejahtera-05.jpg"
+      },
+      {
+        "image": "/uploads/mysejahtera-06.jpg"
+      },
+      {
+        "image": "/uploads/mysejahtera-07.jpg"
+      },
+      {
+        "image": "/uploads/mysejahtera-08.jpg"
+      },
+      {
+        "image": "/uploads/mysejahtera-09.jpg"
+      }
+    ],
+    "link": "https://www.behance.net/gallery/255890517/InterfaceDesign_FinalAss_ChatGPT",
+    "reflection": "This project showed me that a redesign starts from the user's problems, not from making screens look new.",
+    "featured": false,
+    "published": true
+  }
 ]
